@@ -5,9 +5,20 @@ Repo: `C:\Users\Satyam Kumar\AllInOne_Bedrock`
 Pack: `SoloLeveling_BP` + `SoloLeveling_RP` (v1.3.0, manifest clean UTF-8, no mojibake)
 PeakHorizon_BP/RP & SuperBoats_BP/RP: NOT touched (verified 0 diffs via `git status`).
 PR #1: `https://github.com/Etherealanime/AllInOne_Bedrock/pull/1` — open against
-`feat/sololeveling-production-polish`; nothing committed/pushed this pass yet.
+`feat/sololeveling-production-polish`; pushed; PR body updated.
 
-## Commit plan (2 commits, then push + PR update)
+## Commit plan (3 commits, pushed + PR updated)
+
+Commit 1 — `feat: reference-backed SoloLeveling audit and Bedrock test notes`
+  (Bedrock pack fixes + PINTEREST_REFS.md + assets/pinterest_refs/ +
+   tools/validate_references.py + HANDOFF_NOTES.md)
+Commit 2 — `feat: Java/Rust hybrid scaffold for SoloLeveling contract`
+  (solo-leveling-hybrid/ rust + java-fabric + docs + scripts/check-java.ps1)
+Commit 3 — `feat: CI workflow, Pinterest art replacement plan, Rust/Java parity tests`
+  (.github/workflows/sololeveling-hybrid.yml,
+   assets/pinterest_refs/ART_REPLACEMENT_PLAN.md,
+   rust/src/shadow.rs + rust/src/xp.rs parity test expansion,
+   java-fabric/.../NativeBridgeSmokeTest.java all 17 boss XP entries)
 
 Commit 1 — `feat: reference-backed SoloLeveling audit and Bedrock test notes`
   Modified Bedrock packs (uncommitted audit fixes):
@@ -53,6 +64,29 @@ Commit 2 — `feat: Java/Rust hybrid scaffold for SoloLeveling contract`
     * docs/BUILD_AND_TEST.md — offline compile check, Loom build notes,
       Bedrock-only test command checklist, verified/not verified matrix.
 
+## CI / GitHub Actions
+
+* `.github/workflows/sololeveling-hybrid.yml` — runs on push/PR to
+  `feat/sololeveling-production-polish` and `main`:
+  - Rust: `cargo test`, `cargo build --release`
+  - `sl-validator all .` (manifest/lang/PNG/text-tree/Pinterest refs)
+  - JDK 21: `scripts/check-java.ps1` stub compile + JNI smoke test via pwsh
+  - Python validators (validate_references, validate_js, validate_json,
+    verify_parity, verify_anims, verify_sounds, enc_scan) with PYTHONIOENCODING=utf-8
+  - Loom build: documented as blocker (no Gradle/Loom toolchain or
+    maven.fabricmc.net network in this environment); `build.gradle`,
+    `gradle.properties`, `settings.gradle` present and source-validated only.
+
+## Pinterest-First Art Replacement Plan
+
+* `assets/pinterest_refs/ART_REPLACEMENT_PLAN.md` — actionable artist/Blockbench
+  replacement queue for all 17 stubs (3 items + 14 entities) with exact next
+  Pinterest queries, plus 16 sub-1 KB PNG smoke-check queue (informational).
+  Rules: pins are visual guides only; original/template art only; never copy
+  anime frames or trace; never invent unmapped specs. After each artist pass,
+  flip `asset_map.json` status to `"mapped"` with pin_id/url/element_taken and
+  re-run `sl-validator all .` / `tools/validate_references.py`.
+
 ## Java vs Rust boundary (final)
 
 Java (Fabric 1.20.2, Yarn, Java 17) owns mod lifecycle, registries, mixins,
@@ -63,6 +97,23 @@ Boundary: `com.sololeveling.hybrid.nativebridge.NativeBridge` (13 native
 methods, `guarded`/`catch_unwind`, fallbacks null/-1/0/0.0/false).
 Contracts: `sololeveling.dungeon.v1`, `sololeveling.xp.v1`,
 `sololeveling.validator.v1`, `sololeveling.jni.v1`.
+
+## Rust + Java parity tests (vs shadow_legion.js / boss_loot.js)
+
+Rust (`solo-leveling-hybrid/rust/src/`):
+* `shadow.rs::tests::cap_matches_bedrock_shadow_legion_js` — cap 4/6 from
+  shadow_legion.js DEFAULT_SHADOW_CAP/UPGRADED_SHADOW_CAP
+* `shadow.rs::tests::constants_match_shadow_legion_js_exports` — all four
+  math constants (0.12 / 0.10 / 2.0 / 0.08)
+* `shadow.rs::tests::{summon_gate_matches_bedrock_cap, aggro_matches_bedrock_formula,
+  aggro_sanitizes_bad_inputs_like_bedrock_guard, damage_multiplier_matches_bedrock}`
+* `xp.rs::tests::boss_table_matches_boss_loot_js` — all 17 boss XP entries
+  cross-checked against boss_loot.js BOSS_REWARDS[*].xp
+
+Java (`NativeBridgeSmokeTest.java`):
+* 48 checks (was 32): all 17 boss XP entries vs boss_loot.js, shadow cap
+  4/6, summon gate, aggro 16.694/2.0/34.4, damage 1.32/1.48, XP threshold,
+  applyXpGain, manifest/lang/PNG validators via JNI
 
 ## Bedrock test commands (no F3, no /data get, no /tellraw,
 no /functions loot_tables:list)

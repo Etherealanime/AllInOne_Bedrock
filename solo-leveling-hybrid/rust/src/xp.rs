@@ -140,14 +140,40 @@ mod tests {
 
     #[test]
     fn boss_table_matches_boss_loot_js() {
+        // Every entry cross-checked against SoloLeveling_BP/scripts/boss_loot.js
+        // BOSS_REWARDS[*].xp (17 bosses). Shadow minions excluded from loot.
         assert_eq!(BOSS_XP_TABLE.len(), 17);
-        assert_eq!(xp_for_entity("sl:statue_of_god"), Some(150));
-        assert_eq!(xp_for_entity("sl:igris"), Some(350));
-        assert_eq!(xp_for_entity("sl:beru"), Some(600));
-        assert_eq!(xp_for_entity(" sl:antares_ender_dragon "), Some(1000));
+        let expected: &[(&str, i32)] = &[
+            ("sl:statue_of_god", 150),
+            ("sl:kasaka", 200),
+            ("sl:kang_taeshik", 180),
+            ("sl:igris", 350),
+            ("sl:baruka", 400),
+            ("sl:baran", 500),
+            ("sl:tusk", 380),
+            ("sl:beru", 600),
+            ("sl:architect", 520),
+            ("sl:thomas_andre", 600),
+            ("sl:itarim_avatar", 750),
+            ("sl:antares_ender_dragon", 1000),
+            ("sl:cerberus", 250),
+            ("sl:rakan", 450),
+            ("sl:sillad", 450),
+            ("sl:goto_ryuji", 350),
+            ("sl:hwang_dongsoo", 300),
+        ];
+        for (id, xp) in expected {
+            assert_eq!(
+                xp_for_entity(id),
+                Some(*xp),
+                "boss_loot.js xp mismatch for {id}"
+            );
+        }
+        // Non-boss / shadow / vanilla entities award 0 via JNI, None via Rust.
         assert_eq!(xp_for_entity("sl:shadow_soldier"), None);
         assert_eq!(xp_for_entity("minecraft:zombie"), None);
         assert_eq!(xp_for_entity(""), None);
+        assert_eq!(xp_for_entity(" sl:antares_ender_dragon "), Some(1000));
     }
 
     #[test]

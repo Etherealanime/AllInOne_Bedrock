@@ -77,6 +77,8 @@ pub fn shadow_damage_multiplier(shadow_count: i32) -> f64 {
     1.0 + SHADOW_DAMAGE_PER_SHADOW * shadows
 }
 
+/// Cross-reference constants against `SoloLeveling_BP/scripts/shadow_legion.js`:
+/// `DEFAULT_SHADOW_CAP = 4`, `UPGRADED_SHADOW_CAP = 6`.
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -89,13 +91,17 @@ mod tests {
     }
 
     #[test]
-    fn cap_matches_upgrade_flag() {
-        assert_eq!(compute_shadow_cap(false), 4);
-        assert_eq!(compute_shadow_cap(true), 6);
+    fn cap_matches_bedrock_shadow_legion_js() {
+        // shadow_legion.js: DEFAULT_SHADOW_CAP = 4, UPGRADED_SHADOW_CAP = 6
+        assert_eq!(DEFAULT_SHADOW_CAP, 4);
+        assert_eq!(UPGRADED_SHADOW_CAP, 6);
+        assert_eq!(compute_shadow_cap(false), DEFAULT_SHADOW_CAP);
+        assert_eq!(compute_shadow_cap(true), UPGRADED_SHADOW_CAP);
     }
 
     #[test]
-    fn summon_gate_respects_cap() {
+    fn summon_gate_matches_bedrock_cap() {
+        // Bedrock summonShadow: refuse when current >= cap (4 base / 6 upgraded)
         assert!(can_summon_shadow(-3, false));
         assert!(can_summon_shadow(3, false));
         assert!(!can_summon_shadow(4, false));
@@ -105,7 +111,8 @@ mod tests {
     }
 
     #[test]
-    fn aggro_scales_with_shadows_and_falls_off_with_distance() {
+    fn aggro_matches_bedrock_formula() {
+        // base * (1 + 0.12 * shadows) / (1 + 0.10 * distance) + commander_bonus
         let base = compute_shadow_aggro(20.0, 8.0, 4, 0.25);
         assert_close(round3(base), 16.694);
         assert!(compute_shadow_aggro(20.0, 8.0, 6, 0.25) > base);
@@ -114,7 +121,7 @@ mod tests {
     }
 
     #[test]
-    fn aggro_sanitizes_bad_inputs() {
+    fn aggro_sanitizes_bad_inputs_like_bedrock_guard() {
         assert_close(compute_shadow_aggro(f64::NAN, 5.0, 3, 1.0), 1.0);
         assert_close(compute_shadow_aggro(-50.0, -5.0, 99, 99.0), 2.0);
         assert_close(compute_shadow_aggro(10.0, f64::INFINITY, -3, f64::NAN), 10.0);
@@ -122,10 +129,25 @@ mod tests {
     }
 
     #[test]
-    fn damage_multiplier_is_clamped() {
+    fn damage_multiplier_matches_bedrock() {
+        // 1 + 0.08 * shadows, clamped 0..=6
         assert_close(shadow_damage_multiplier(0), 1.0);
         assert_close(shadow_damage_multiplier(4), 1.32);
         assert_close(shadow_damage_multiplier(99), 1.48);
         assert_close(shadow_damage_multiplier(-4), 1.0);
+    }
+
+    #[test]
+    fn constants_match_shadow_legion_js_exports() {
+        // Documented cross-check: Rust consts must equal shadow_legion.js exports.
+        // shadow_legion.js DEFAULT_SHADOW_CAP = 4, UPGRADED_SHADOW_CAP = 6.
+        assert_eq!(DEFAULT_SHADOW_CAP, 4);
+        assert_eq!(UPGRADED_SHADOW_CAP, 6);
+        // AGGRO_PER_SHADOW = 0.12, AGGRO_DISTANCE_FALLOFF = 0.10,
+        // AGGRO_COMMANDER_BONUS_CAP = 2.0, SHADOW_DAMAGE_PER_SHADOW = 0.08
+        assert!((AGGRO_PER_SHADOW - 0.12).abs() < f64::EPSILON);
+        assert!((AGGRO_DISTANCE_FALLOFF - 0.10).abs() < f64::EPSILON);
+        assert!((AGGRO_COMMANDER_BONUS_CAP - 2.0).abs() < f64::EPSILON);
+        assert!((SHADOW_DAMAGE_PER_SHADOW - 0.08).abs() < f64::EPSILON);
     }
 }

@@ -86,12 +86,25 @@ public final class NativeBridgeSmokeTest {
         checkEquals(1.32, round3(NativeBridge.shadowDamageMultiplier(4)), "damage multiplier");
         checkEquals(1.48, round3(NativeBridge.shadowDamageMultiplier(99)), "damage multiplier clamp");
 
-        // XP tables
+        // XP tables — all 17 boss entries cross-checked against
+        // SoloLeveling_BP/scripts/boss_loot.js BOSS_REWARDS[*].xp
         checkEquals(150, NativeBridge.xpThreshold(1), "xp threshold level 1");
         checkEquals(300, NativeBridge.xpThreshold(2), "xp threshold level 2");
-        checkEquals(350, NativeBridge.xpForEntity("sl:igris"), "igris xp");
-        checkEquals(1000, NativeBridge.xpForEntity("sl:antares_ender_dragon"), "antares xp");
+        String[] bossIds = {
+            "sl:statue_of_god", "sl:kasaka", "sl:kang_taeshik", "sl:igris",
+            "sl:baruka", "sl:baran", "sl:tusk", "sl:beru",
+            "sl:architect", "sl:thomas_andre", "sl:itarim_avatar",
+            "sl:antares_ender_dragon", "sl:cerberus", "sl:rakan",
+            "sl:sillad", "sl:goto_ryuji", "sl:hwang_dongsoo",
+        };
+        int[] bossXp = {150, 200, 180, 350, 400, 500, 380, 600, 520, 600,
+                        750, 1000, 250, 450, 450, 350, 300};
+        for (int i = 0; i < bossIds.length; i++) {
+            checkEquals(bossXp[i], NativeBridge.xpForEntity(bossIds[i]),
+                "boss xp " + bossIds[i]);
+        }
         checkEquals(0, NativeBridge.xpForEntity("sl:not_a_boss"), "unknown entity xp");
+        checkEquals(0, NativeBridge.xpForEntity("sl:shadow_soldier"), "shadow minion xp");
         String gain = NativeBridge.applyXpGain(1, 100, 250);
         check(
             gain.contains("\"level\":2") && gain.contains("\"xp\":200") && gain.contains("\"levels_gained\":1"),
