@@ -203,8 +203,9 @@ Attempted real Gradle + Fabric Loom packaging on `feat/sololeveling-production-p
 ```
 gradle --version
 -> "The term 'gradle' is not recognized as the name of a cmdlet, function,
-   script file, or operable program."   (Gradle 8.x not installed)
+   script file, or operable program."   (CommandNotFoundException, Gradle 8.x not installed)
 Test-Path solo-leveling-hybrid/java-fabric/gradlew -> False   (no wrapper)
+Test-Path solo-leveling-hybrid/java-fabric/gradlew.bat -> False  (no wrapper)
 ```
 
 `build.gradle`, `gradle.properties`, and `settings.gradle` are present and
@@ -229,6 +230,12 @@ Native runtime wiring: build the Rust cdylib first
 then pass `-Djava.library.path=<.../rust/target/release>` so `NativeBridge`
 finds `solo_leveling_core.dll` / `.so`. `NativeBridge` degrades gracefully
 (logs an error, HUD shows `n/a`) when the library is absent.
+
+Bedrock pack packaging: `./package-bedrock.ps1 -OutputDir release`
+produces `SoloLeveling_BP.mcpack`, `SoloLeveling_RP.mcpack`, and
+`SoloLeveling_Addon.mcaddon` (release/ is gitignored). Run on a machine with
+Gradle 8.x + network for the Loom jar; run `package-bedrock.ps1` on any
+machine with PowerShell 5.1+ for Bedrock .mcpack/.mcaddon bundles.
 
 ## Bedrock Packaging (.mcpack/.mcaddon) & Content Log Checklist
 
