@@ -7,7 +7,7 @@ PeakHorizon_BP/RP & SuperBoats_BP/RP: NOT touched (verified 0 diffs via `git sta
 PR #1: `https://github.com/Etherealanime/AllInOne_Bedrock/pull/1` — open against
 `feat/sololeveling-production-polish`; pushed; PR body updated.
 
-## Commit plan (3 commits, pushed + PR updated)
+## Commit plan (4 commits, pushed + PR updated)
 
 Commit 1 — `feat: reference-backed SoloLeveling audit and Bedrock test notes`
   (Bedrock pack fixes + PINTEREST_REFS.md + assets/pinterest_refs/ +
@@ -19,6 +19,11 @@ Commit 3 — `feat: CI workflow, Pinterest art replacement plan, Rust/Java parit
    assets/pinterest_refs/ART_REPLACEMENT_PLAN.md,
    rust/src/shadow.rs + rust/src/xp.rs parity test expansion,
    java-fabric/.../NativeBridgeSmokeTest.java all 17 boss XP entries)
+Commit 4 — `feat: release cut prep, CI hardening, artist execution package`
+  (.github/workflows/sololeveling-hybrid.yml hardening: cache, artifacts,
+   release-packaging commands; assets/pinterest_refs/ART_REPLACEMENT_PLAN.md
+   expanded with priority order/naming conventions; HANDOFF_NOTES.md gameplay
+   hardening + updated verified status)
 
 Commit 1 — `feat: reference-backed SoloLeveling audit and Bedrock test notes`
   Modified Bedrock packs (uncommitted audit fixes):
@@ -115,6 +120,29 @@ Java (`NativeBridgeSmokeTest.java`):
   4/6, summon gate, aggro 16.694/2.0/34.4, damage 1.32/1.48, XP threshold,
   applyXpGain, manifest/lang/PNG validators via JNI
 
+## Bedrock Gameplay & Parity Hardening
+
+Confirmed parity (Rust `shadow.rs`/`xp.rs` + Java `NativeBridgeSmokeTest` match Bedrock):
+* `shadow_legion.js` DEFAULT_SHADOW_CAP=4 / UPGRADED_SHADOW_CAP=6 == Rust `compute_shadow_cap`.
+* `shadow_legion.js` summonShadow cap gate == Rust `can_summon_shadow` (refuse current>=cap).
+* Aggro formula `base*(1+0.12*shadows)/(1+0.10*distance)+bonus` == Rust `compute_shadow_aggro` (16.694/2.0/34.4).
+* Damage `1+0.08*shadows` clamped 0..=6 == Rust `shadow_damage_multiplier` (1.32/1.48).
+* `boss_loot.js` BOSS_REWARDS[*].xp (17 entries) == Rust `BOSS_XP_TABLE` == Java smoke test all 17 entries.
+
+Remaining Bedrock gaps (document honestly — actionable TODO, not blocked):
+
+1. **Boss HP<30% auto-phase trigger.** Entity JSON has `sl:phase_1`/`sl:phase_2` component groups +
+   events, but no damage handler fires `sl:phase_transition`. Java scaffold demonstrates the intended
+   hook via `SoloBoss` + `BossHooks` (ServerTickEvents.END_WORLD_TICK); Bedrock side needs an
+   `entityDie`/damage subscribe in `story_manager.js` or a dedicated `boss_phase.js` that watches
+   `getHealth()/getMaxHealth() < 0.30` and runs `/scriptevent sl:phase_transition <bossId>`.
+2. **`combat_skills.js` expansion.** Only `mutilate`/`ruler`/`domain` implemented; remaining named
+   skills are placeholders. Expansion plan: add telegraph wind-up via `system.runTimeout`, knockback
+   scaled by target KB resistance, perf-gated execution (already the pattern for the three existing
+   skills).
+3. No live-game validation possible in this environment; Bedrock in-game test commands remain the
+   manual acceptance checklist (below).
+
 ## Bedrock test commands (no F3, no /data get, no /tellraw,
 no /functions loot_tables:list)
 
@@ -136,11 +164,11 @@ No Java-edition debug commands are used.
 
 ## Verified status
 
-* cargo test: 33 passed, 0 failed.
+* cargo test: 34 passed, 0 failed (shadow + xp parity tests expanded).
 * cargo build --release: solo_leveling_core.dll + sl-validator.exe (Windows);
   sl-validator all . → `[ok] no validation errors`.
 * scripts/check-java.ps1: Java compile OK (65 main + stub sources, 1 test);
-  JNI smoke test OK: 32 checks.
+  JNI smoke test OK: 48 checks (all 17 boss XP entries).
 * Bedrock offline: node --check 20/20 JS valid; JSON parse 0 errors; BP/RP
   parity 28/28 entity IDs / textures / lang entity keys; enc_scan 0 invalid
   UTF-8 / BOM / U+FFFD; tools/validate_references.py errors=0; 16 sub-1 KB PNGs
@@ -148,13 +176,6 @@ No Java-edition debug commands are used.
 * Not run here (no toolchain/live client): Gradle/Loom `gradle build`,
   `gradle runClient`, live Minecraft 1.20.2 client/server, Bedrock in-game
   checklist.
-
-## Known remaining Bedrock limitations (document honestly)
-
-* Boss phase-transition auto-trigger at HP < 30% not scripted (entity
-  groups/events exist only); Java scaffold demonstrates via SoloBoss/BossHooks.
-* combat_skills.js only mutilate/ruler/domain beyond placeholders.
-* No live-game validation possible in this environment.
 
 ## Reference log summary (Pinterest first)
 

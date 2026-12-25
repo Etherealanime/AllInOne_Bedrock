@@ -9,56 +9,93 @@ on:
 env:
   RUST_TOOLCHAIN: stable
   JAVA_VERSION: '21'
+  CARGO_TERM_COLOR: always
 
 jobs:
+  # ------------------------------------------------------------------
+  # Core verification gate (runs on every push/PR)
+  # ------------------------------------------------------------------
   verify:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # ------------------------------------------------------------------
-      # Rust toolchain
-      # ------------------------------------------------------------------
+      # Rust toolchain + cargo cache
       - name: Install Rust stable
         uses: actions-rust-lang/setup-rust-toolchain@v1
         with:
           toolchain: stable
 
-      - name: cargo test (solo_leveling_core)
+      - name: Cache Rust build artifacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            solo-leveling-hybrid/rust/target
+            ~/.cargo/registry
+          key: ${{ runner.os }}-cargo-${{ hashFiles('solo-leveling-hybrid/rust/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-
+
+      - name: cargo test (solo_leveling_core)  [Rust/JNI parity gate]
         run: cargo test --manifest-path solo-leveling-hybrid/rust/Cargo.toml
 
-      - name: cargo build --release
+      - name: cargo build --release  [produces solo_leveling_core cdylib + sl-validator]
         run: cargo build --release --manifest-path solo-leveling-hybrid/rust/Cargo.toml
 
-      - name: sl-validator all .
+      - name: sl-validator all .  [off-game Bedrock + ref-pack validators]
         run: |
           solo-leveling-hybrid/rust/target/release/sl-validator all .
 
-      # ------------------------------------------------------------------
-      # Java 21 + offline stub compile + JNI smoke test
-      # ------------------------------------------------------------------
+      # Release-packaging check (documented commands; artifacts uploaded)
+      - name: Package release artifacts for inspection
+        run: |
+          mkdir -p solo-leveling-hybrid/release-artifacts
+          cp solo-leveling-hybrid/rust/target/release/solo_leveling_core.* solo-leveling-hybrid/release-artifacts/ 2>/dev/null || true
+          cp solo-leveling-hybrid/rust/target/release/sl-validator* solo-leveling-hybrid/release-artifacts/ 2>/dev/null || true
+          ls -la solo-leveling-hybrid/release-artifacts/
+
+      - name: Upload release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: solo-leveling-core-release
+          path: solo-leveling-hybrid/release-artifacts/
+          retention-days: 7
+
+      # Java 21 + offline stub compile + JNI smoke test (no Gradle/Loom network)
       - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
 
-      - name: Java stub compile + JNI smoke test (pwsh)
+      - name: Cache Java compile output
+        uses: actions/cache@v4
+        with:
+          path: solo-leveling-hybrid/java-fabric/build/stub-check
+          key: ${{ runner.os }}-java-stub-${{ hashFiles('solo-leveling-hybrid/java-fabric/src/main/java/**/*.java', 'solo-leveling-hybrid/java-fabric/compile-stubs/**/*.java') }}
+          restore-keys: |
+            ${{ runner.os }}-java-stub-
+
+      - name: Java stub compile + JNI smoke test (pwsh)  [JNI parity gate]
         shell: pwsh
         run: |
           $env:JAVA_HOME = (Get-Command javac).Source.Split("/bin")[0]
           & ./solo-leveling-hybrid/scripts/check-java.ps1 -JdkHome $env:JAVA_HOME
 
-      # ------------------------------------------------------------------
       # Bedrock offline validators (Python)
-      # ------------------------------------------------------------------
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.13'
 
-      - name: Run Python validators
+      - name: Cache Python bytecode
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip
+
+      - name: Run Python validators  [Bedrock hygiene gate]
         env:
           PYTHONIOENCODING: utf-8
         run: |
@@ -71,7 +108,7 @@ jobs:
           python tools/enc_scan.py
 
   # ------------------------------------------------------------------
-  # Fabric Loom build (documented blocker — not run here)
+  # Fabric Loom build (documented blocker — not run in CI)
   # ------------------------------------------------------------------
   loom:
     needs: verify
@@ -86,14 +123,21 @@ jobs:
           echo "Loom Gradle build is NOT executed in CI."
           echo "Blocker: no Gradle/Loom toolchain or network access to maven.fabricmc.net"
           echo "         in this environment. build.gradle / gradle.properties /"
-          echo "         settings.gradle are present and validated at source level only."
-          echo "         To run locally:"
-          echo "           cd solo-leveling-hybrid/java-fabric"
-          echo "           gradle build          # requires Gradle 8.x + network"
-          echo "           gradle runClient      # or runServer"
-          echo "         Pass -Djava.library.path=<rust/target/release> so NativeBridge"
-          echo "         finds solo_leveling_core.so / .dll."
+          echo "         settings.gradle are present and source-validated only."
+          echo ""
+          echo "Release-packaging commands (run locally with Gradle 8.x + network):"
+          echo "  cd solo-leveling-hybrid/java-fabric"
+          echo "  gradle build                # produces build/libs/solo-leveling-hybrid-0.1.0.jar"
+          echo "  gradle runClient            # or runServer (needs live Fabric client)"
+          echo ""
+          echo "Native runtime wiring:"
+          echo "  Build Rust cdylib first:"
+          echo "    cargo build --release --manifest-path solo-leveling-hybrid/rust/Cargo.toml"
+          echo "  Pass -Djava.library.path=<.../rust/target/release> so NativeBridge"
+          echo "  finds solo_leveling_core.so / .dll."
           echo ""
           echo "Java offline path (used in CI above): scripts/check-java.ps1"
           echo "  - compiles main + compile-stubs with javac --release 17"
-          echo "  - runs NativeBridgeSmokeTest against the release cdylib"
+          echo "  - runs NativeBridgeSmokeTest against the release cdylib (48 checks)"
+          echo ""
+          echo "Status: BLOCKED — not run until Gradle/Loom toolchain + network available."
