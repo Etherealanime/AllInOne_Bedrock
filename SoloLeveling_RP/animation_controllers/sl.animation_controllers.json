@@ -1,0 +1,74 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.sl.boss_core": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "blend_transition": 0.2,
+          "animations": [
+            "idle_breathe",
+            { "heavy_telegraph": "query.attack_time > 0.0 ? 1.0 : 0.0" },
+            { "lunge_telegraph": "query.attack_time > 0.25 ? 0.4 : 0.0" },
+            { "stagger": "query.hurt_time > 0.0 ? 1.0 : 0.0" },
+            { "six_arm_focus": "query.has_target ? 1.0 : 0.0" }
+          ],
+          "transitions": []
+        }
+      }
+    },
+    "controller.animation.sl.kasaka_core": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "blend_transition": 0.2,
+          "animations": [
+            "idle_breathe",
+            { "coil_hiss": "query.has_target ? 1.0 : 0.0" },
+            { "venom_bite": "query.attack_time > 0.0 ? 1.0 : 0.0" },
+            { "stagger": "query.hurt_time > 0.0 ? 1.0 : 0.0" }
+          ],
+          "transitions": []
+        }
+      }
+    },
+    "controller.animation.sl.npc_idle": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "blend_transition": 0.2,
+          "animations": [
+            "npc_idle_breathe",
+            { "npc_hit_react": "query.hurt_time > 0.0 ? 1.0 : 0.0" }
+          ],
+          "transitions": []
+        }
+      }
+    },
+    "controller.animation.sl.jinwoo_core": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "blend_transition": 0.2,
+          "animations": [
+            "coat_sway",
+            "idle_breath",
+            { "dual_slash": "query.attack_time > 0.0 ? 1.0 : 0.0" },
+            { "hit_react": "query.hurt_time > 0.0 ? 1.0 : 0.0" },
+            { "arise_kneel": "query.health < query.max_health * 0.3 ? 1.0 : 0.0" }
+          ],
+          "transitions": []
+        }
+      }
+    },
+    "controller.animation.sl.dragon_wings": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": ["wing_flap"],
+          "transitions": []
+        }
+      }
+    }
+  }
+}

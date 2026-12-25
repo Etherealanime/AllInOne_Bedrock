@@ -3,11 +3,34 @@
   "minecraft:client_entity": {
     "description": {
       "identifier": "sl:kasaka",
-      "materials": { "default": "entity_alphatest" },
-      "textures": { "default": "textures/entity/kasaka" },
-      "geometry": { "default": "geometry.sl.kasaka" },
-      "render_controllers": ["controller.render.default"],
-      "spawn_egg": { "base_color": "#1C4E68", "overlay_color": "#38E092" }
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/kasaka"
+      },
+      "geometry": {
+        "default": "geometry.sl.kasaka_highpoly"
+      },
+      "animations": {
+        "kasaka_core": "controller.animation.sl.kasaka_core",
+        "idle_breathe": "animation.sl.boss.idle_breathe",
+        "coil_hiss": "animation.sl.kasaka.coil_hiss",
+        "venom_bite": "animation.sl.kasaka.venom_bite",
+        "stagger": "animation.sl.boss.stagger"
+      },
+      "scripts": {
+        "animate": [
+          "kasaka_core"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#1C4E68",
+        "overlay_color": "#38E092"
+      }
     }
   }
 }

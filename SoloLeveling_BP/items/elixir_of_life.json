@@ -1,0 +1,27 @@
+{
+  "format_version": "1.21.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "sl:elixir_of_life",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "sl_elixir_of_life",
+      "minecraft:max_stack_size": 1,
+      "minecraft:glint": true,
+      "minecraft:use_animation": "drink",
+      "minecraft:cooldown": {
+        "category": "sl_elixir",
+        "duration": 1.0
+      },
+      "minecraft:tags": {
+        "tags": [
+          "sl:artifact",
+          "sl:quest_item"
+        ]
+      }
+    }
+  }
+}

@@ -2,6 +2,10 @@
   "format_version": "1.16.100",
   "minecraft:texture_set": {
     "color": "demon_king_daggers",
-    "metalness_emissive_roughness": [120, 175, 55]
+    "metalness_emissive_roughness": [
+      170,
+      200,
+      55
+    ]
   }
 }

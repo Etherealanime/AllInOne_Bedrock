@@ -1,6 +1,6 @@
-## Solo Leveling: System Awakened (en_US.lang)
+## Solo Leveling: System Awakened (en_US.lang) - v1.3.0
 pack.name=Solo Leveling: System Awakened
-pack.description=72-Scene Story Add-on (Hybrid High-Poly) for Minecraft Bedrock Beta 27.0.22
+pack.description=72-Scene Story Add-on (HD Textures, Dungeon Tiers, Boss AI & Shadow Army) for Minecraft Bedrock 1.21.50+
 
 ## Items & Switchable Weapons
 item.sl:broken_hunter_dagger=Broken Hunter Dagger (Rank E)
@@ -15,15 +15,21 @@ item.sl:orb_of_avarice=Orb of Avarice (Rank A)
 item.sl:instant_dungeon_key=Instant Dungeon Key
 item.sl:elixir_of_life=Elixir of Life
 item.sl:pov_toggle=Dual-POV Switcher (Jinwoo / Suho)
-item.sl:system_tablet=System Console Tablet
+item.sl:system_tablet=System Console Tablet (Opens System Menu)
 item.sl:training_mat=Daily Training Mat (Tap to Train)
 item.sl:sprint_tracker_ring=Sprint Tracker Ring (1:10 Scale Toggle)
+
+## Blocks
 tile.sl:gate_barrier.name=Dungeon Gate Barrier (Locked)
 
-## Key Entities & Bosses
+## Entities & Bosses
 entity.sl:jinwoo.name=Sung Jinwoo
-entity.sl:suho.name=Sung Suho
+entity.sl:sung_jinah.name=Sung Jinah
 entity.sl:igris.name=Blood-Red Commander Igris
+entity.sl:shadow_igris.name=Shadow Commander Igris
+entity.sl:shadow_tusk.name=Shadow Tusk (Kargalgan)
+entity.sl:shadow_beru.name=Shadow Marshal Beru
+entity.sl:shadow_soldier.name=Shadow Soldier
 entity.sl:beru.name=Ant King Beru
 entity.sl:kasaka.name=Blue Venom-Fanged Kasaka
 entity.sl:baruka.name=Baruka
@@ -32,4 +38,16 @@ entity.sl:architect.name=Architect Kandiaru
 entity.sl:statue_of_god.name=Statue of God
 entity.sl:itarim_avatar.name=Itarim Avatar
 entity.sl:antares_ender_dragon.name=Antares: Monarch of Destruction
-entity.sl:shadow_soldier.name=Shadow Soldier
+entity.sl:baran.name=Demon King Baran
+entity.sl:cerberus.name=Cerberus, Guardian of the Demon Castle
+entity.sl:rakan.name=Rakan, the Demon Noble
+entity.sl:sillad.name=Sillad, Ice Monarch Envoy
+entity.sl:kang_taeshik.name=Assassin Kang Taeshik
+entity.sl:goto_ryuji.name=Goto Ryuji
+entity.sl:thomas_andre.name=Thomas Andre (Goliath)
+entity.sl:cha_haein.name=Cha Hae-In
+entity.sl:lee_joohee.name=Lee Joohee
+entity.sl:song_chiyul.name=Song Chi-Yul
+entity.sl:yoo_jinho.name=Yoo Jinho
+entity.sl:woo_jinchul.name=Woo Jinchul
+entity.sl:hwang_dongsoo.name=Hwang Dongsoo

@@ -2,6 +2,10 @@
   "format_version": "1.16.100",
   "minecraft:texture_set": {
     "color": "kamish_wrath",
-    "metalness_emissive_roughness": [110, 180, 50]
+    "metalness_emissive_roughness": [
+      190,
+      235,
+      45
+    ]
   }
 }

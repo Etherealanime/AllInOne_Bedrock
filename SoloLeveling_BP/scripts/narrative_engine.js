@@ -10,6 +10,7 @@
 
 import { world, system } from "@minecraft/server";
 import { DIALOGUES, AMBIENT_BARKS, ARC_ORDER } from "./narrative_data.js";
+import { awardXp } from "./main.js";
 
 const activeSequences = new Map(); // player.id -> { dialogue, lineIndex }
 
@@ -46,8 +47,7 @@ function applyTriggers(player, triggers) {
     player.setDynamicProperty("sl:hunterRank", triggers.setRank);
   }
   if (triggers.xpReward && triggers.xpReward > 0) {
-    const curXp = Number(player.getDynamicProperty("sl:playerXp") ?? 0);
-    player.setDynamicProperty("sl:playerXp", curXp + triggers.xpReward);
+    awardXp(player, triggers.xpReward);
   }
   if (triggers.systemNotice) {
     player.sendMessage(`§b${triggers.systemNotice}`);

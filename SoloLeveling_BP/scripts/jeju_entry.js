@@ -1,4 +1,5 @@
 import { system } from "@minecraft/server";
+import { summonShadow, SHADOW_ENTITY } from "./shadow_legion.js";
 
 // Sung Jin-Woo's Iconic Jeju Island Raid Entry ("Shadow Exchange!")
 // Trigger: /scriptevent sl:jeju_entry
@@ -40,17 +41,11 @@ function triggerJejuEntry(player) {
         }
     } catch {}
 
-    // 4. Spawn Shadow Vanguard flanking you + Ant King Beru ahead
+    // 4. Spawn Shadow Vanguard flanking you (cap-respecting) + Ant King Beru ahead
     try {
         const offsets = [[-3, 1], [3, 1], [-2, -2], [2, -2]];
         for (const [ox, oz] of offsets) {
-            const s = dim.spawnEntity("sl:shadow_soldier", {
-                x: loc.x + ox,
-                y: loc.y,
-                z: loc.z + oz,
-            });
-            s.addTag("sl_shadow_minion");
-            s.addTag(`sl_owner_${player.id}`);
+            summonShadow(player, SHADOW_ENTITY.soldier);
         }
         dim.spawnEntity("sl:beru", { x: loc.x, y: loc.y, z: loc.z + 10 });
     } catch {}

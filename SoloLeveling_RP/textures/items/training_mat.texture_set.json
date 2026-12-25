@@ -1,0 +1,11 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:texture_set": {
+    "color": "training_mat",
+    "metalness_emissive_roughness": [
+      15,
+      70,
+      170
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:texture_set": {
+    "color": "broken_hunter_dagger",
+    "metalness_emissive_roughness": [
+      150,
+      10,
+      110
+    ]
+  }
+}

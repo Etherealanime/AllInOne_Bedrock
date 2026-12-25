@@ -9,6 +9,9 @@
  */
 
 import { world, system } from "@minecraft/server";
+import {
+  SHADOW_ENTITY, summonShadow, getPlayerShadows, getShadowCap,
+} from "./shadow_legion.js";
 
 export const BOSS_CHAIN = [
   { id: "sl:statue_of_god",        name: "Statue of God",                  arena: "Cartenon Double Dungeon", minLv: 1,  xp: 120 },
@@ -63,26 +66,35 @@ export function advanceBossChain(player) {
   return BOSS_CHAIN[next];
 }
 
-// Spawn a loyal Shadow Army soldier (vanilla iron_golem core with glowing purple name & smoke aura)
+// Summon a loyal Shadow Army soldier using the dedicated shadow entity (never a
+// hostile boss or a vanilla iron_golem). Keys: igris | tank | iron | tusk | beru.
+const KEY_TO_SHADOW = {
+  igris: SHADOW_ENTITY.igris,
+  tank: SHADOW_ENTITY.soldier,
+  iron: SHADOW_ENTITY.soldier,
+  tusk: SHADOW_ENTITY.tusk,
+  beru: SHADOW_ENTITY.beru,
+};
+
 export function ariseShadowSoldier(player, key) {
-  const spec = SHADOW_SUMMONS[key] ?? SHADOW_SUMMONS.igris;
-  const dim = player.dimension;
-  const pos = {
-    x: player.location.x + 2,
-    y: player.location.y,
-    z: player.location.z + 2,
-  };
-  try {
-    const soldier = dim.spawnEntity("minecraft:iron_golem", pos);
-    soldier.nameTag = spec.label;
-    soldier.addTag("sl_shadow_soldier");
-    soldier.addTag(`sl_owner:${player.id}`);
-    dim.spawnParticle("minecraft:portal", { x: pos.x, y: pos.y + 1, z: pos.z });
-    dim.spawnParticle("minecraft:soul_fire_flame", { x: pos.x, y: pos.y + 0.5, z: pos.z });
-    player.sendMessage(`§b[System]§r §5§lARISE! §r${spec.label} §7has joined your Shadow Legion.`);
-  } catch {
-    player.sendMessage("§c[System]§r Could not summon shadow soldier here.");
+  const entityId = KEY_TO_SHADOW[key] ?? SHADOW_ENTITY.soldier;
+  const cap = getShadowCap(player);
+  const active = getPlayerShadows(player).length;
+  if (active >= cap) {
+    player.sendMessage(
+      `§5[Shadow Legion]§r Cap reached (§e${active}/${cap}§r). Recall a shadow first.`
+    );
+    return;
   }
+  const mob = summonShadow(player, entityId);
+  if (!mob) return;
+  const spec = SHADOW_SUMMONS[key] ?? SHADOW_SUMMONS.igris;
+  try {
+    mob.nameTag = spec.label;
+  } catch {}
+  player.dimension.spawnParticle("minecraft:portal", { x: mob.location.x, y: mob.location.y + 1, z: mob.location.z });
+  player.dimension.spawnParticle("minecraft:soul_fire_flame", { x: mob.location.x, y: mob.location.y + 0.5, z: mob.location.z });
+  player.sendMessage(`§b[System]§r §5§lARISE! §r${spec.label} §7has joined your Shadow Legion.`);
 }
 
 // Script events for instant testing & story progression:
@@ -93,10 +105,7 @@ system.afterEvents.scriptEventReceive.subscribe((ev) => {
   const player = ev.sourceEntity;
   if (!player || player.typeId !== "minecraft:player") return;
 
-  if (ev.id === "sl:arise") {
-    const key = (ev.message || "igris").trim().toLowerCase();
-    ariseShadowSoldier(player, key);
-  } else if (ev.id === "sl:nextboss") {
+  if (ev.id === "sl:nextboss") {
     const next = advanceBossChain(player);
     player.sendMessage(`§b[System]§r §eNext Gate Boss: §c${next.name} §7(${next.arena})`);
   } else if (ev.id === "sl:stage") {
@@ -105,6 +114,7 @@ system.afterEvents.scriptEventReceive.subscribe((ev) => {
     const { idx, boss } = getCurrentBossStep(player);
     player.sendMessage(`§b[System]§r Stage: ${stage.title} §7(Lv.${lv}) | Next Boss [${idx + 1}/${BOSS_CHAIN.length}]: §c${boss.name}`);
   }
+  // Note: "sl:arise" is handled in main.js via shadow_legion (single source of truth).
 });
 
 // Track boss kills to auto-advance the 12-boss progression chain!
