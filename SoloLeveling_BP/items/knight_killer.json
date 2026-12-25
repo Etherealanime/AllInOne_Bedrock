@@ -1,31 +1,28 @@
 {
-    "format_version":  "1.21.50",
-    "minecraft:item":  {
-                           "description":  {
-                                               "identifier":  "sl:knight_killer",
-                                               "menu_category":  {
-                                                                     "category":  "equipment",
-                                                                     "group":  "itemGroup.name.sword"
-                                                                 }
-                                           },
-                           "components":  {
-                                              "minecraft:display_name":  {
-                                                                             "value":  "Â§cKnight Killer Â§7(Rank B)"
-                                                                         },
-                                              "minecraft:icon":  "sl_knight_killer",
-                                              "minecraft:max_stack_size":  1,
-                                              "minecraft:damage":  12,
-                                              "minecraft:hand_equipped":  true,
-                                              "minecraft:tags":  {
-                                                                     "tags":  [
-                                                                                  "minecraft:is_sword",
-                                                                                  "sl:weapon"
-                                                                              ]
-                                                                 },
-                                              "minecraft:enchantable":  {
-                                                                            "slot":  "sword",
-                                                                            "value":  16
-                                                                        }
-                                          }
-                       }
+  "format_version": "1.21.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "sl:knight_killer",
+      "menu_category": {
+        "category": "equipment",
+        "group": "itemGroup.name.sword"
+      }
+    },
+    "components": {
+      "minecraft:icon": "sl_knight_killer",
+      "minecraft:max_stack_size": 1,
+      "minecraft:damage": 12,
+      "minecraft:hand_equipped": true,
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_sword",
+          "sl:weapon"
+        ]
+      },
+      "minecraft:enchantable": {
+        "slot": "sword",
+        "value": 16
+      }
+    }
+  }
 }

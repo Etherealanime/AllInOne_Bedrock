@@ -1,31 +1,28 @@
 {
-    "format_version":  "1.21.50",
-    "minecraft:item":  {
-                           "description":  {
-                                               "identifier":  "sl:igris_greatsword",
-                                               "menu_category":  {
-                                                                     "category":  "equipment",
-                                                                     "group":  "itemGroup.name.sword"
-                                                                 }
-                                           },
-                           "components":  {
-                                              "minecraft:display_name":  {
-                                                                             "value":  "Â§cIgris\u0027 Greatsword Â§7(Rank S)"
-                                                                         },
-                                              "minecraft:icon":  "sl_igris_greatsword",
-                                              "minecraft:max_stack_size":  1,
-                                              "minecraft:damage":  24,
-                                              "minecraft:hand_equipped":  true,
-                                              "minecraft:tags":  {
-                                                                     "tags":  [
-                                                                                  "minecraft:is_sword",
-                                                                                  "sl:weapon"
-                                                                              ]
-                                                                 },
-                                              "minecraft:enchantable":  {
-                                                                            "slot":  "sword",
-                                                                            "value":  24
-                                                                        }
-                                          }
-                       }
+  "format_version": "1.21.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "sl:igris_greatsword",
+      "menu_category": {
+        "category": "equipment",
+        "group": "itemGroup.name.sword"
+      }
+    },
+    "components": {
+      "minecraft:icon": "sl_igris_greatsword",
+      "minecraft:max_stack_size": 1,
+      "minecraft:damage": 24,
+      "minecraft:hand_equipped": true,
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_sword",
+          "sl:weapon"
+        ]
+      },
+      "minecraft:enchantable": {
+        "slot": "sword",
+        "value": 24
+      }
+    }
+  }
 }

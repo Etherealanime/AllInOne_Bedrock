@@ -48,9 +48,29 @@ export const BOSS_TO_SHADOW = {
 };
 
 export const SHADOW_FAMILY_TAG = "sl_shadow_minion";
-const DEFAULT_SHADOW_CAP = 4;
+export const DEFAULT_SHADOW_CAP = 4;
 export const UPGRADED_SHADOW_CAP = 6;
 const PROP_SHADOW_CAP = "sl:shadowCapMax";
+
+// Legacy /scriptevent sl:arise aliases that still map to a dedicated shadow.
+const SHADOW_ALIASES = {
+    tank: SHADOW_ENTITY.soldier,
+    iron: SHADOW_ENTITY.soldier,
+};
+
+// Resolve user input (shadow key, full sl:shadow_* ID, legacy alias, or fallen
+// boss typeId) to a whitelisted SHADOW_ENTITY value. Returns null for anything
+// else so hostile boss IDs can never be summoned by mistake.
+export function resolveShadowEntity(input, fallback = SHADOW_ENTITY.soldier) {
+    const raw = String(input ?? "").trim();
+    if (!raw) return fallback;
+    const allowed = Object.values(SHADOW_ENTITY);
+    if (allowed.includes(raw)) return raw;
+    if (Object.prototype.hasOwnProperty.call(SHADOW_ENTITY, raw)) return SHADOW_ENTITY[raw];
+    if (Object.prototype.hasOwnProperty.call(SHADOW_ALIASES, raw)) return SHADOW_ALIASES[raw];
+    if (Object.prototype.hasOwnProperty.call(BOSS_TO_SHADOW, raw)) return BOSS_TO_SHADOW[raw];
+    return null;
+}
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -85,6 +105,12 @@ export function setShadowCap(player, newCap) {
 
 // Summon one shadow for a player, respecting the cap. Returns the entity or null.
 export function summonShadow(player, entityTypeId = SHADOW_ENTITY.soldier) {
+    if (!Object.values(SHADOW_ENTITY).includes(entityTypeId)) {
+        player.sendMessage(
+            `§c[Shadow Legion]§r Refused non-shadow entity "${entityTypeId}". Only dedicated sl:shadow_* IDs can be summoned.`
+        );
+        return null;
+    }
     const cap = getShadowCap(player);
     const current = getPlayerShadows(player);
     if (current.length >= cap) {

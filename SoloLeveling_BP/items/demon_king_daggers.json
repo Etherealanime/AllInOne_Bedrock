@@ -1,31 +1,28 @@
 {
-    "format_version":  "1.21.50",
-    "minecraft:item":  {
-                           "description":  {
-                                               "identifier":  "sl:demon_king_daggers",
-                                               "menu_category":  {
-                                                                     "category":  "equipment",
-                                                                     "group":  "itemGroup.name.sword"
-                                                                 }
-                                           },
-                           "components":  {
-                                              "minecraft:display_name":  {
-                                                                             "value":  "Â§5Demon King\u0027s Daggers Â§7(Rank S)"
-                                                                         },
-                                              "minecraft:icon":  "sl_demon_king_daggers",
-                                              "minecraft:max_stack_size":  1,
-                                              "minecraft:damage":  19,
-                                              "minecraft:hand_equipped":  true,
-                                              "minecraft:tags":  {
-                                                                     "tags":  [
-                                                                                  "minecraft:is_sword",
-                                                                                  "sl:weapon"
-                                                                              ]
-                                                                 },
-                                              "minecraft:enchantable":  {
-                                                                            "slot":  "sword",
-                                                                            "value":  22
-                                                                        }
-                                          }
-                       }
+  "format_version": "1.21.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "sl:demon_king_daggers",
+      "menu_category": {
+        "category": "equipment",
+        "group": "itemGroup.name.sword"
+      }
+    },
+    "components": {
+      "minecraft:icon": "sl_demon_king_daggers",
+      "minecraft:max_stack_size": 1,
+      "minecraft:damage": 19,
+      "minecraft:hand_equipped": true,
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_sword",
+          "sl:weapon"
+        ]
+      },
+      "minecraft:enchantable": {
+        "slot": "sword",
+        "value": 22
+      }
+    }
+  }
 }

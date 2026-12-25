@@ -1,9 +1,11 @@
 /**
  * SoloLeveling_BP/scripts/dungeon_builder.js
  * ------------------------------------------------------------------
- * Modular, tick-batched dungeon structure builders for Solo Leveling.
- * Each builder runs over several ticks (runInterval) so chunk generation
- * never freezes low-end/Android devices.
+ * Modular, deferred dungeon structure builders for Solo Leveling.
+ * Each builder runs once from a deferred runInterval tick so block placement
+ * is offloaded from the scriptevent handler. Builders are single-pass (not
+ * sliced across ticks): the 13x7x13 .. 25x5x25 shells are small enough for one
+ * tick on low-end/Android devices, and the interval clears itself on completion.
  *
  * Triggers:
  *   /scriptevent sl:dungeon e_rank        -> E-Rank gate (small stone chamber)
@@ -67,7 +69,7 @@ function playSound(player, soundId, vol = 1.0) {
   try { player.playSound(soundId, { volume: vol, pitch: 1.0 }); } catch {}
 }
 
-const activeDungeons = new Map(); // player.id -> { dim, tag, cx, cy, cz, sx, sy, sz, tick, phase, done, onComplete }
+const activeDungeons = new Map(); // player.id -> { dim, tag, cx, cy, cz, tick, done }
 
 // ---------------------------------------------------------------------------
 // E-Rank gate — small stone chamber with a sealable barrier door
@@ -178,7 +180,7 @@ function buildMonarchArena(dim, cx, cy, cz, onComplete) {
 }
 
 // ---------------------------------------------------------------------------
-// Tick-batched builder dispatcher
+// Deferred builder dispatcher
 // ---------------------------------------------------------------------------
 const BUILDERS = {
   e_rank: buildERank,
@@ -226,31 +228,39 @@ function startDungeon(player, tier) {
 
   activeDungeons.set(player.id, { dim, tag, cx, cy, cz, tick: 0, done: false });
 
-  // Build in a tick-batched loop so we never block the main thread.
+  // Build on the next interval tick (deferred one-tick placement). The state
+  // stays in activeDungeons after completion so sl:dungeon_exit can pop fog.
   const id = system.runInterval(() => {
     const state = activeDungeons.get(player.id);
-    if (!state || state.done) {
+    if (!state) {
+      system.clearRun(id);
+      return;
+    }
+    if (state.done) {
       system.clearRun(id);
       return;
     }
     state.tick += 1;
 
-    // Each tier builds one "slice" per tick up front; small dungeons finish
-    // in one tick, larger ones over a few. We run the full builder immediately
-    // (it's block placement, not entity spawn) but keep the interval for
-    // fog/sound/teleport sequencing and to mark completion.
-    spec(state.dim, state.cx, state.cy, state.cz, () => {
-      state.done = true;
-    });
-
-    if (state.done) {
+    try {
+      const done = () => {};
+      if (tier === "demon_castle") {
+        spec(state.dim, state.cx, state.cy, state.cz, 0, done);
+      } else {
+        spec(state.dim, state.cx, state.cy, state.cz, done);
+      }
+    } catch (err) {
       system.clearRun(id);
       activeDungeons.delete(player.id);
-      // Seal the player inside with fog + sound cue, then notify.
-      fogPush(player, FOG_FOR[tier], tag);
-      playSound(player, SOUND_FOR[tier], 0.7);
-      player.sendMessage(`§a[Dungeon]§r §${tier === "monarch" ? "d" : "b"}${tier.replace("_", " ")}§r sector built. §7Use §f/scriptevent sl:dungeon_exit§r to leave and pop the fog.`);
+      fogPop(player, tag);
+      player.sendMessage(`§c[Dungeon]§r Build failed: ${err?.message ?? err}`);
+      return;
     }
+
+    state.done = true;
+    system.clearRun(id);
+    playSound(player, SOUND_FOR[tier], 0.7);
+    player.sendMessage(`§a[Dungeon]§r §${tier === "monarch" ? "d" : "b"}${tier.replace("_", " ")}§r sector built. §7Use §f/scriptevent sl:dungeon_exit§r to leave and pop the fog.`);
   }, 1);
   return true;
 }

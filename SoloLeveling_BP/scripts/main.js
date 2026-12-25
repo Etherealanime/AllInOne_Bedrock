@@ -40,7 +40,7 @@ import {
 import {
   SHADOW_ENTITY, BOSS_TO_SHADOW, SHADOW_FAMILY_TAG, ownerTag,
   getPlayerShadows, getShadowCap, summonShadow, recallAllShadows,
-  setShadowCap, UPGRADED_SHADOW_CAP, DEFAULT_SHADOW_CAP,
+  setShadowCap, resolveShadowEntity, UPGRADED_SHADOW_CAP, DEFAULT_SHADOW_CAP,
 } from "./shadow_legion.js";
 
 // ============================================================================
@@ -1131,9 +1131,17 @@ system.afterEvents.scriptEventReceive.subscribe((ev) => {
       case "sl:pov":
         togglePlayerPov(src, msg || null);
         break;
-      case "sl:arise":
-        summonShadow(src, msg || "sl:shadow_soldier");
+      case "sl:arise": {
+        const target = resolveShadowEntity(msg, SHADOW_ENTITY.soldier);
+        if (!target) {
+          src.sendMessage(
+            `§c[Shadow Legion]§r Unknown shadow "${msg}". Use soldier|igris|tusk|beru or a dedicated sl:shadow_* ID.`
+          );
+          break;
+        }
+        summonShadow(src, target);
         break;
+      }
       case "sl:recall":
         recallAllShadows(src);
         break;
