@@ -7,7 +7,7 @@ PeakHorizon_BP/RP & SuperBoats_BP/RP: NOT touched (verified 0 diffs via `git sta
 PR #1: `https://github.com/Etherealanime/AllInOne_Bedrock/pull/1` — open against
 `feat/sololeveling-production-polish`; pushed; PR body updated.
 
-## Commit plan (4 commits, pushed + PR updated)
+## Commit plan (5 commits, pushed + PR updated)
 
 Commit 1 — `feat: reference-backed SoloLeveling audit and Bedrock test notes`
   (Bedrock pack fixes + PINTEREST_REFS.md + assets/pinterest_refs/ +
@@ -24,6 +24,10 @@ Commit 4 — `feat: release cut prep, CI hardening, artist execution package`
    release-packaging commands; assets/pinterest_refs/ART_REPLACEMENT_PLAN.md
    expanded with priority order/naming conventions; HANDOFF_NOTES.md gameplay
    hardening + updated verified status)
+Commit 5 — `feat: release readiness & Bedrock packaging checklist`
+  (HANDOFF_NOTES.md: Loom blocker exact output recorded,
+   .mcpack/.mcaddon bundling + Content Log + Android/Infinix Hot 20 5G steps,
+   verified status + parity lock confirmed)
 
 Commit 1 — `feat: reference-backed SoloLeveling audit and Bedrock test notes`
   Modified Bedrock packs (uncommitted audit fixes):
@@ -176,6 +180,65 @@ No Java-edition debug commands are used.
 * Not run here (no toolchain/live client): Gradle/Loom `gradle build`,
   `gradle runClient`, live Minecraft 1.20.2 client/server, Bedrock in-game
   checklist.
+
+## Release Packaging — Loom (BLOCKED, exact output recorded)
+
+Attempted real Gradle + Fabric Loom packaging on `feat/sololeveling-production-polish`:
+
+```
+gradle --version
+-> "The term 'gradle' is not recognized as the name of a cmdlet, function,
+   script file, or operable program."   (Gradle 8.x not installed)
+Test-Path solo-leveling-hybrid/java-fabric/gradlew -> False   (no wrapper)
+```
+
+`build.gradle`, `gradle.properties`, and `settings.gradle` are present and
+source-validated (Fabric Loom 1.4-SNAPSHOT, Minecraft 1.20.2, Yarn
+1.20.2+build.4, Loader 0.14.22, Fabric API 0.91.6+1.20.2, Java 17), but the
+Loom build cannot execute in this environment because:
+
+1. Gradle 8.x is not installed on this machine.
+2. No `gradlew` wrapper is checked in to `solo-leveling-hybrid/java-fabric/`.
+3. No network access to `maven.fabricmc.net` to resolve Fabric artifacts.
+
+Release-packaging commands (to run on a machine with Gradle 8.x + network):
+
+```
+cd solo-leveling-hybrid/java-fabric
+gradle build                # produces build/libs/solo-leveling-hybrid-0.1.0.jar
+gradle runClient            # or runServer (needs live Fabric client)
+```
+
+Native runtime wiring: build the Rust cdylib first
+`cargo build --release --manifest-path solo-leveling-hybrid/rust/Cargo.toml`,
+then pass `-Djava.library.path=<.../rust/target/release>` so `NativeBridge`
+finds `solo_leveling_core.dll` / `.so`. `NativeBridge` degrades gracefully
+(logs an error, HUD shows `n/a`) when the library is absent.
+
+## Bedrock Packaging (.mcpack/.mcaddon) & Content Log Checklist
+
+Repeatable bundling + import steps for `SoloLeveling_BP` and `SoloLeveling_RP`:
+
+1. **Zip each pack** (do not zip the parent folder; zip contents):
+   * `SoloLeveling_BP/` → `SoloLeveling_BP.mcpack` (manifest `type: data` + `script`)
+   * `SoloLeveling_RP/` → `SoloLeveling_RP.mcpack` (manifest `type: resources`)
+   Combine into `SoloLeveling_Addon.mcaddon` containing both `.mcpack` files.
+2. **Content Log verification** (Android/Infinix Hot 20 5G):
+   * Install both packs; activate in world settings (BP depends on RP).
+   * Open Settings → Profile → Content Log; confirm:
+     - `SoloLeveling_BP` v1.3.0 loads with 0 script errors.
+     - `SoloLeveling_RP` v1.3.0 loads with 0 missing texture/model errors.
+     - No `§` display_name strings appear in item names (cleaned in audit).
+   * `/scriptevent sl:gate_status` — lists locked/open areas (no script crash).
+   * `/summon sl:baran` — boss bar appears; defeat → Arise prompt maps to
+     `sl:shadow_igris` (allowlist guard works).
+   * `/scriptevent sl:cap 6` then `/scriptevent sl:arise` ×7 — 7th summon
+     refused ("Cap reached 6/6").
+   * `/scriptevent sl:dungeon monarch` → shell builds; `/scriptevent sl:dungeon_exit`.
+   * `/give @s sl:broken_hunter_dagger` — lang name shown, no raw §-string.
+   * `/scriptevent sl:jinah_home` — Sung Jinah NPC spawns (peaceful, nameable).
+3. **Bedrock-only commands** — no `F3`, `/data get`, `/tellraw`,
+   `/functions loot_tables:list` used anywhere.
 
 ## Reference log summary (Pinterest first)
 
