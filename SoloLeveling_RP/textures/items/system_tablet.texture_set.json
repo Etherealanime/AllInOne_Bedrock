@@ -1,0 +1,11 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:texture_set": {
+    "color": "system_tablet",
+    "metalness_emissive_roughness": [
+      90,
+      230,
+      40
+    ]
+  }
+}

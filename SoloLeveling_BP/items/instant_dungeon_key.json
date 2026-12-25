@@ -1,0 +1,26 @@
+{
+  "format_version": "1.21.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "sl:instant_dungeon_key",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "sl_instant_dungeon_key",
+      "minecraft:max_stack_size": 16,
+      "minecraft:glint": true,
+      "minecraft:cooldown": {
+        "category": "sl_dungeon_key",
+        "duration": 1.0
+      },
+      "minecraft:tags": {
+        "tags": [
+          "sl:artifact",
+          "sl:dungeon"
+        ]
+      }
+    }
+  }
+}

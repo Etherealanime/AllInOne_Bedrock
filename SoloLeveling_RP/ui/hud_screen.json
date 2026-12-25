@@ -3,22 +3,22 @@
 
   "sl_system_panel": {
     "type": "image",
-    "texture": "textures/ui/Black",
-    "alpha": 0.62,
-    "anchor_from": "top_right",
-    "anchor_to": "top_right",
-    "offset": [-8, 34],
-    "size": [146, 52],
+    "texture": "textures/ui/sl_hud_panel",
+    "alpha": 1.0,
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "offset": [10, 10],
+    "size": [128, 64],
     "layer": 12,
     "controls": [
       {
         "sl_header_bar": {
           "type": "label",
-          "text": "§b§l[SYSTEM] §r§7Status",
-          "font_scale_factor": 0.72,
+          "text": "§b§l[SYSTEM] Status",
+          "font_scale_factor": 0.62,
           "anchor_from": "top_left",
           "anchor_to": "top_left",
-          "offset": [6, 5],
+          "offset": [10, 6],
           "color": [0.38, 0.85, 1.0],
           "shadow": true
         }
@@ -27,10 +27,10 @@
         "sl_pov_badge": {
           "type": "label",
           "text": "§9POV: §bAUTO",
-          "font_scale_factor": 0.65,
+          "font_scale_factor": 0.58,
           "anchor_from": "top_right",
           "anchor_to": "top_right",
-          "offset": [-6, 6],
+          "offset": [-10, 7],
           "color": [0.9, 0.9, 1.0],
           "shadow": true
         }
@@ -38,23 +38,23 @@
       {
         "sl_divider": {
           "type": "image",
-          "texture": "textures/ui/White",
-          "alpha": 0.35,
-          "size": ["100% - 12px", 1],
-          "anchor_from": "top_middle",
-          "anchor_to": "top_middle",
-          "offset": [0, 17]
+          "texture": "textures/ui/sl_hud_divider",
+          "alpha": 1.0,
+          "size": ["100% - 20px", 4],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [10, 22]
         }
       },
       {
         "sl_dialogue_line": {
           "type": "label",
           "text": "#text",
-          "font_scale_factor": 0.68,
+          "font_scale_factor": 0.6,
           "anchor_from": "top_left",
           "anchor_to": "top_left",
-          "offset": [6, 22],
-          "size": ["100% - 12px", 24],
+          "offset": [10, 30],
+          "size": ["100% - 20px", 28],
           "color": [1.0, 1.0, 1.0],
           "shadow": true,
           "bindings": [

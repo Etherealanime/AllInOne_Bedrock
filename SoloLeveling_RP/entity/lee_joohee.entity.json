@@ -3,11 +3,32 @@
   "minecraft:client_entity": {
     "description": {
       "identifier": "sl:lee_joohee",
-      "materials": { "default": "entity_alphatest" },
-      "textures": { "default": "textures/entity/lee_joohee" },
-      "geometry": { "default": "geometry.sl.shadow_soldier_lowpoly" },
-      "render_controllers": ["controller.render.default"],
-      "spawn_egg": { "base_color": "#387C48", "overlay_color": "#D8B848" }
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/lee_joohee"
+      },
+      "geometry": {
+        "default": "geometry.sl.shadow_soldier_lowpoly"
+      },
+      "animations": {
+        "npc_idle": "controller.animation.sl.npc_idle",
+        "npc_idle_breathe": "animation.sl.npc.idle_breathe",
+        "npc_hit_react": "animation.sl.npc.hit_react"
+      },
+      "scripts": {
+        "animate": [
+          "npc_idle"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#387C48",
+        "overlay_color": "#D8B848"
+      }
     }
   }
 }

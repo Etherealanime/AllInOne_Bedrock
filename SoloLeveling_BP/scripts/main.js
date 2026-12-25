@@ -27,6 +27,7 @@ import "./daily_quest.js";
 import "./jeju_entry.js";
 import "./seoul_skyline.js";
 import "./narrative_engine.js";
+import "./dungeon_builder.js";
 import {
   WEAPONS,
   WEAPON_IDS,
@@ -36,12 +37,17 @@ import {
   applyWeaponPassives,
   switchPlayerWeapon
 } from "./weapons.js";
+import {
+  SHADOW_ENTITY, BOSS_TO_SHADOW, SHADOW_FAMILY_TAG, ownerTag,
+  getPlayerShadows, getShadowCap, summonShadow, recallAllShadows,
+  setShadowCap, resolveShadowEntity, UPGRADED_SHADOW_CAP, DEFAULT_SHADOW_CAP,
+} from "./shadow_legion.js";
 
 // ============================================================================
 // CONSTANTS & SAVE-SAFE KEYS (APPEND-ONLY)
 // ============================================================================
-const DEFAULT_SHADOW_CAP = 4;
-const UPGRADED_SHADOW_CAP = 6;
+// DEFAULT_SHADOW_CAP / UPGRADED_SHADOW_CAP are imported from shadow_legion.js
+// (single source of truth); do not redeclare here.
 const POV_COOLDOWN_TICKS = 60; // 3 seconds anti-spam cooldown per player
 const DIALOGUE_LOOP_TICKS = 10; // Throttled 0.5s check (Android friendly)
 const PASSIVE_LOOP_TICKS = 20; // 1.0s passive/quest/HUD refresh
@@ -745,66 +751,8 @@ export function togglePlayerPov(player, forcedPov = null) {
 
 // ============================================================================
 // SHADOW SUMMON CAP (4–6 ACTIVE ENTITIES) & RECALL
+// Provided by ./shadow_legion.js (single source of truth).
 // ============================================================================
-function getPlayerShadows(player) {
-  const ownerTag = `sl_owner_${player.id}`;
-  const entities = [];
-  for (const dimId of ["overworld", "nether", "the_end"]) {
-    try {
-      const dim = world.getDimension(dimId);
-      const found = dim.getEntities({ tags: ["sl_shadow_minion", ownerTag] });
-      entities.push(...found);
-    } catch {
-      // Dimension might not have loaded chunks.
-    }
-  }
-  return entities;
-}
-
-export function summonShadow(player, entityTypeId = "sl:shadow_soldier") {
-  const cap = Number(player.getDynamicProperty(PROP_SHADOW_CAP) ?? DEFAULT_SHADOW_CAP);
-  const current = getPlayerShadows(player);
-  if (current.length >= cap) {
-    player.sendMessage(
-      `§5[Shadow Legion]§r Active Shadow cap reached (§e${current.length}/${cap}§r). Recall one or toggle cap to ${UPGRADED_SHADOW_CAP}.`
-    );
-    return false;
-  }
-
-  try {
-    const loc = player.location;
-    const spawnPos = { x: loc.x + 2, y: loc.y, z: loc.z + 2 };
-    const mob = player.dimension.spawnEntity(entityTypeId, spawnPos);
-    mob.addTag("sl_shadow_minion");
-    mob.addTag(`sl_owner_${player.id}`);
-    emitDualDialogue(
-      player,
-      "§5[Arise]§r",
-      `Shadow summoned! Active Shadows: §e${current.length + 1}/${cap}§r.`,
-      "solo.arise.command"
-    );
-    return true;
-  } catch (err) {
-    player.sendMessage(`§e[Shadow Legion]§r Could not spawn ${entityTypeId} (${err?.message ?? "register entity JSON"}).`);
-    return false;
-  }
-}
-
-export function recallAllShadows(player) {
-  const shadows = getPlayerShadows(player);
-  for (const s of shadows) {
-    try {
-      s.remove();
-    } catch {}
-  }
-  player.sendMessage(`§5[Shadow Legion]§r Recalled §e${shadows.length}§r active Shadow(s).`);
-}
-
-export function setShadowCap(player, newCap) {
-  const clamped = newCap >= UPGRADED_SHADOW_CAP ? UPGRADED_SHADOW_CAP : DEFAULT_SHADOW_CAP;
-  player.setDynamicProperty(PROP_SHADOW_CAP, clamped);
-  player.sendMessage(`§b[System]§r Shadow Summon Cap set to §e${clamped}§r active entities.`);
-}
 
 // ============================================================================
 // SYSTEM UI MENU (@minecraft/server-ui 2.x)
@@ -1039,12 +987,12 @@ function promptAriseButton(player, deadTypeId) {
   if (now < cd) return;
   player.setDynamicProperty(PROP_ARISE_COOLDOWN, now + 60); // 3s cooldown so mobs don't spam popups
 
-  const cap = Number(player.getDynamicProperty(PROP_SHADOW_CAP) ?? DEFAULT_SHADOW_CAP);
+  const cap = getShadowCap(player);
   const active = getPlayerShadows(player).length;
   if (active >= cap) return;
 
-  const isNamedBoss = Boolean(BOSS_AND_AREA_GATES[deadTypeId]);
-  const spawnId = isNamedBoss && (deadTypeId === "sl:igris" || deadTypeId === "sl:beru") ? deadTypeId : "sl:shadow_soldier";
+  // Never arise a hostile boss directly — map to its dedicated shadow counterpart.
+  const spawnId = BOSS_TO_SHADOW[deadTypeId] ?? SHADOW_ENTITY.soldier;
 
   const form = new ActionFormData()
     .title("§5§lSHADOW EXTRACTION")
@@ -1054,7 +1002,10 @@ function promptAriseButton(player, deadTypeId) {
 
   form.show(player).then((res) => {
     if (res.canceled || res.selection !== 0) return;
-    summonShadow(player, spawnId);
+    const mob = summonShadow(player, spawnId);
+    if (mob) {
+      player.dimension.spawnParticle("minecraft:soul_fire_flame", mob.location);
+    }
   });
 }
 
@@ -1180,9 +1131,17 @@ system.afterEvents.scriptEventReceive.subscribe((ev) => {
       case "sl:pov":
         togglePlayerPov(src, msg || null);
         break;
-      case "sl:arise":
-        summonShadow(src, msg || "sl:shadow_soldier");
+      case "sl:arise": {
+        const target = resolveShadowEntity(msg, SHADOW_ENTITY.soldier);
+        if (!target) {
+          src.sendMessage(
+            `§c[Shadow Legion]§r Unknown shadow "${msg}". Use soldier|igris|tusk|beru or a dedicated sl:shadow_* ID.`
+          );
+          break;
+        }
+        summonShadow(src, target);
         break;
+      }
       case "sl:recall":
         recallAllShadows(src);
         break;

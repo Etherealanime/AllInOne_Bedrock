@@ -1,0 +1,11 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:texture_set": {
+    "color": "elixir_of_life",
+    "metalness_emissive_roughness": [
+      20,
+      230,
+      30
+    ]
+  }
+}

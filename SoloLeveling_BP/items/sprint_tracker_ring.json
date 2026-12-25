@@ -8,9 +8,6 @@
       }
     },
     "components": {
-      "minecraft:display_name": {
-        "value": "§3Sprint Tracker Ring §7(1:10 Scale Toggle)"
-      },
       "minecraft:icon": "sl_sprint_tracker_ring",
       "minecraft:max_stack_size": 1,
       "minecraft:glint": true,

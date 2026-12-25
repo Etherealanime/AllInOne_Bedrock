@@ -1,0 +1,34 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sl:sung_jinah",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/sung_jinah"
+      },
+      "geometry": {
+        "default": "geometry.sl.sung_jinah"
+      },
+      "animations": {
+        "npc_idle": "controller.animation.sl.npc_idle",
+        "npc_idle_breathe": "animation.sl.npc.idle_breathe",
+        "npc_hit_react": "animation.sl.npc.hit_react"
+      },
+      "scripts": {
+        "animate": [
+          "npc_idle"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#F5E6D6",
+        "overlay_color": "#3A2A5A"
+      }
+    }
+  }
+}

@@ -8,9 +8,6 @@
       }
     },
     "components": {
-      "minecraft:display_name": {
-        "value": "§bDaily Training Mat §7(Tap to Train)"
-      },
       "minecraft:icon": "sl_training_mat",
       "minecraft:max_stack_size": 1,
       "minecraft:cooldown": {

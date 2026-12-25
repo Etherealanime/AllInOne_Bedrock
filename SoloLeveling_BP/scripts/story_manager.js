@@ -13,6 +13,7 @@ import { world, system, ItemStack } from "@minecraft/server";
 import { STORY_ARCS } from "./story_data.js";
 import { focusNPC, focusJinWoo, releaseToCombatFree } from "./camera_director.js";
 import { ariseShadowSoldier } from "./story_v104.js";
+import { SHADOW_FAMILY_TAG, ownerTag, getPlayerShadows } from "./shadow_legion.js";
 
 const PROP_ARC = "sl:storyArcIdx";
 const PROP_LINE = "sl:storyLineIdx";
@@ -44,19 +45,15 @@ function getOrSpawnNpc(player, npcId) {
 function updateMinimalSystemHud(player) {
   try {
     const lv = Number(player.getDynamicProperty("sl:playerLevel") ?? 1);
-    const shadows = player.dimension.getEntities({
-      tags: ["sl_shadow_soldier", `sl_owner:${player.id}`],
-    }).length;
+    const shadows = getPlayerShadows(player).length;
     player.onScreenDisplay.setActionBar(`§b[SYSTEM] §6Lv.${lv} §7| §5Shadows: ${shadows}`);
   } catch {}
 }
 
-// Keep the System panel clean: ONLY player level + active shadow count
-system.runInterval(() => {
-  for (const player of world.getAllPlayers()) {
-    updateMinimalSystemHud(player);
-  }
-}, 20);
+// NOTE: the per-player actionbar HUD is owned by main.js (updateHudFallback,
+// runs every 20 ticks).  This helper is kept for on-demand callers only; the
+// runInterval loop below is intentionally removed so the two scripts do not
+// overwrite each other's actionbar text every tick.
 
 let activeTowerBuild = false;
 
@@ -263,5 +260,87 @@ system.afterEvents.scriptEventReceive.subscribe((ev) => {
       }
     } catch {}
     player.sendMessage("§4[Goto Ryuji] §fYou're Korea's newest S-Rank? Show me what you've got!");
+  } else if (ev.id === "sl:jinah_home") {
+    // Sung Jinah — home scene (peaceful, nameable NPC, no aggro)
+    releaseToCombatFree(player);
+    const dim = player.dimension;
+    const bx = player.location.x;
+    const by = player.location.y;
+    const bz = player.location.z + 6;
+    try {
+      const jinah = dim.spawnEntity("sl:sung_jinah", { x: bx, y: by, z: bz });
+      if (jinah) {
+        jinah.nameTag = "§fSung Jinah";
+        jinah.addTag("sl_jinah_home");
+        dim.spawnParticle("minecraft:soul_fire_flame", { x: bx, y: by + 1, z: bz });
+      }
+    } catch {}
+    player.sendMessage("§b[SYSTEM] §fSung Jinah§r is waiting at home. Interact to speak with her.");
+  } else if (ev.id === "sl:jinah_hospital") {
+    // Sung Jinah — hospital scene (peaceful, nameable NPC, no aggro)
+    releaseToCombatFree(player);
+    const dim = player.dimension;
+    const bx = player.location.x;
+    const by = player.location.y;
+    const bz = player.location.z + 6;
+    try {
+      const jinah = dim.spawnEntity("sl:sung_jinah", { x: bx, y: by, z: bz });
+      if (jinah) {
+        jinah.nameTag = "§fSung Jinah";
+        jinah.addTag("sl_jinah_hospital");
+        dim.spawnParticle("minecraft:soul_fire_flame", { x: bx, y: by + 1, z: bz });
+        dim.spawnParticle("minecraft:endrod", { x: bx, y: by + 1.5, z: bz });
+      }
+    } catch {}
+    player.sendMessage("§b[SYSTEM] §fSung Jinah§r is at the hospital. Interact to check on her.");
+  } else if (ev.id === "sl:phase_transition") {
+    // Boss HP<30% phase-1 -> phase-2 transition.
+    //
+    // GUARDED / OPT-IN: triggered manually via `/scriptevent sl:phase_transition <bossTypeId>`
+    // (e.g. `/scriptevent sl:phase_transition sl:baran`). Bedrock script API has no
+    // per-tick "health changed" event, so the auto-trigger (poll boss health each tick and
+    // fire this when health/maxHealth < 0.30) is intentionally NOT wired here — doing so
+    // risks perf regressions on mobile and would break existing tick tests. Plug the poller
+    // into story_manager.js or a dedicated boss_phase.js when live testing is available.
+    //
+    // Idempotent: a boss already in phase_2 is skipped. try/catch throughout so a bad
+    // entity ID or missing component group never crashes the scriptevent pipeline.
+    const bossTypeId = (ev.message || "").trim();
+    if (!bossTypeId) {
+      player.sendMessage("§c[System]§r Usage: /scriptevent sl:phase_transition <bossTypeId>");
+      return;
+    }
+    try {
+      const dim = player.dimension;
+      const bosses = dim.getEntities({
+        type: bossTypeId,
+        location: player.location,
+        maxDistance: 64,
+      });
+      if (bosses.length === 0) {
+        player.sendMessage(`§c[System]§r No ${bossTypeId} boss nearby to transition.`);
+        return;
+      }
+      let transitioned = 0;
+      for (const boss of bosses) {
+        try {
+          // Idempotency guard: skip if already in phase_2.
+          const already = boss.getDynamicProperty?.("sl:phase2") === "true";
+          if (already) continue;
+          // Remove phase_1 group, add phase_2 group (Bedrock component-group API).
+          try { boss.removeComponentGroup?.("sl:phase_1"); } catch {}
+          try { boss.addComponentGroup?.("sl:phase_2"); } catch {}
+          try { boss.setDynamicProperty?.("sl:phase2", "true"); } catch {}
+          transitioned++;
+        } catch {}
+      }
+      player.sendMessage(
+        `§b[SYSTEM]§r Phase transition for ${bossTypeId}: ${transitioned} boss(es) -> phase_2.`,
+      );
+    } catch (err) {
+      player.sendMessage(
+        `§c[System]§r Phase transition failed for ${bossTypeId}: ${err?.message ?? "unknown error"}`,
+      );
+    }
   }
 });

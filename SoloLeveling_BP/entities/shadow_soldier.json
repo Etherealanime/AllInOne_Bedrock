@@ -1,0 +1,142 @@
+{
+  "format_version": "1.21.50",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "sl:shadow_soldier",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "component_groups": {
+      "sl:phase_1": {
+        "minecraft:attack": {
+          "damage": 8
+        },
+        "minecraft:movement": {
+          "value": 0.3
+        }
+      },
+      "sl:phase_2": {
+        "minecraft:attack": {
+          "damage": 8
+        },
+        "minecraft:movement": {
+          "value": 0.3
+        }
+      },
+      "sl:cast_telegraph": {
+        "minecraft:attack": {
+          "damage": 0
+        },
+        "minecraft:movement": {
+          "value": 0.0
+        }
+      },
+      "sl:stagger": {
+        "minecraft:movement": {
+          "value": 0.0
+        },
+        "minecraft:attack": {
+          "damage": 0
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "mob",
+          "sl_shadow_minion"
+        ]
+      },
+      "minecraft:health": {
+        "value": 220,
+        "max": 220
+      },
+      "minecraft:collision_box": {
+        "width": 0.7,
+        "height": 2.0
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:navigation.walk": {
+        "can_path_over_water": true,
+        "avoid_water": true
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:jump.static": {},
+      "minecraft:movement": {
+        "value": 0.3
+      },
+      "minecraft:behavior.look_at_player": {
+        "priority": 2,
+        "look_distance": 10
+      },
+      "minecraft:behavior.random_stroll": {
+        "priority": 6,
+        "speed_multiplier": 0.65
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": [
+            "sl:phase_1"
+          ]
+        }
+      },
+      "sl:phase_transition": {
+        "remove": {
+          "component_groups": [
+            "sl:phase_1"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "sl:phase_2"
+          ]
+        }
+      },
+      "sl:cast_telegraph": {
+        "add": {
+          "component_groups": [
+            "sl:cast_telegraph"
+          ]
+        }
+      },
+      "sl:telegraph_end": {
+        "remove": {
+          "component_groups": [
+            "sl:cast_telegraph"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "sl:phase_1"
+          ]
+        }
+      },
+      "sl:stagger_start": {
+        "add": {
+          "component_groups": [
+            "sl:stagger"
+          ]
+        }
+      },
+      "sl:stagger_end": {
+        "remove": {
+          "component_groups": [
+            "sl:stagger"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "sl:phase_1"
+          ]
+        }
+      }
+    }
+  }
+}

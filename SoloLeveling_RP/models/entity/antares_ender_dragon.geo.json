@@ -4,66 +4,272 @@
     {
       "description": {
         "identifier": "geometry.sl.antares_ender_dragon_highpoly",
-        "texture_width": 128,
-        "texture_height": 128,
+        "texture_width": 256,
+        "texture_height": 256,
         "visible_bounds_width": 10,
         "visible_bounds_height": 6,
-        "visible_bounds_offset": [0, 2.5, 0]
+        "visible_bounds_offset": [
+          0,
+          2.5,
+          0
+        ]
       },
       "bones": [
-        { "name": "root", "pivot": [0, 0, 0] },
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
         {
           "name": "body",
           "parent": "root",
-          "pivot": [0, 20, 0],
+          "pivot": [
+            0,
+            20,
+            0
+          ],
           "cubes": [
-            { "origin": [-10, 12, -18], "size": [20, 16, 36], "uv": [0, 0] },
-            { "origin": [-5, 13, -19.5], "size": [10, 10, 3], "uv": [0, 54] }
+            {
+              "origin": [
+                -10,
+                12,
+                -18
+              ],
+              "size": [
+                20,
+                16,
+                36
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -5,
+                13,
+                -19.5
+              ],
+              "size": [
+                10,
+                10,
+                3
+              ],
+              "uv": [
+                143,
+                82
+              ]
+            }
           ]
         },
         {
           "name": "neck",
           "parent": "body",
-          "pivot": [0, 22, -18],
-          "rotation": [-18, 0, 0],
+          "pivot": [
+            0,
+            22,
+            -18
+          ],
+          "rotation": [
+            -18,
+            0,
+            0
+          ],
           "cubes": [
-            { "origin": [-6, 17, -34], "size": [12, 11, 18], "uv": [28, 54] }
+            {
+              "origin": [
+                -6,
+                17,
+                -34
+              ],
+              "size": [
+                12,
+                11,
+                18
+              ],
+              "uv": [
+                194,
+                0
+              ]
+            }
           ]
         },
         {
           "name": "head",
           "parent": "neck",
-          "pivot": [0, 22, -34],
+          "pivot": [
+            0,
+            22,
+            -34
+          ],
           "cubes": [
-            { "origin": [-7, 17, -48], "size": [14, 12, 16], "uv": [0, 84] },
-            { "origin": [-8, 28, -42], "size": [3, 10, 4], "uv": [60, 84] },
-            { "origin": [5, 28, -42], "size": [3, 10, 4], "uv": [60, 84] }
+            {
+              "origin": [
+                -7,
+                17,
+                -48
+              ],
+              "size": [
+                14,
+                12,
+                16
+              ],
+              "uv": [
+                0,
+                53
+              ]
+            },
+            {
+              "origin": [
+                -8,
+                28,
+                -42
+              ],
+              "size": [
+                3,
+                10,
+                4
+              ],
+              "uv": [
+                113,
+                82
+              ]
+            },
+            {
+              "origin": [
+                5,
+                28,
+                -42
+              ],
+              "size": [
+                3,
+                10,
+                4
+              ],
+              "uv": [
+                128,
+                82
+              ]
+            }
           ]
         },
         {
           "name": "wing_left",
           "parent": "body",
-          "pivot": [10, 26, -8],
+          "pivot": [
+            10,
+            26,
+            -8
+          ],
           "cubes": [
-            { "origin": [10, 24, -12], "size": [36, 4, 5], "uv": [0, 114] },
-            { "origin": [10, 25, -7], "size": [34, 1, 22], "uv": [56, 54] }
+            {
+              "origin": [
+                10,
+                24,
+                -12
+              ],
+              "size": [
+                36,
+                4,
+                5
+              ],
+              "uv": [
+                170,
+                82
+              ]
+            },
+            {
+              "origin": [
+                10,
+                25,
+                -7
+              ],
+              "size": [
+                34,
+                1,
+                22
+              ],
+              "uv": [
+                61,
+                53
+              ]
+            }
           ]
         },
         {
           "name": "wing_right",
           "parent": "body",
-          "pivot": [-10, 26, -8],
+          "pivot": [
+            -10,
+            26,
+            -8
+          ],
           "cubes": [
-            { "origin": [-46, 24, -12], "size": [36, 4, 5], "uv": [0, 114], "mirror": true },
-            { "origin": [-44, 25, -7], "size": [34, 1, 22], "uv": [56, 54], "mirror": true }
+            {
+              "origin": [
+                -46,
+                24,
+                -12
+              ],
+              "size": [
+                36,
+                4,
+                5
+              ],
+              "uv": [
+                0,
+                106
+              ],
+              "mirror": true
+            },
+            {
+              "origin": [
+                -44,
+                25,
+                -7
+              ],
+              "size": [
+                34,
+                1,
+                22
+              ],
+              "uv": [
+                0,
+                82
+              ],
+              "mirror": true
+            }
           ]
         },
         {
           "name": "tail",
           "parent": "body",
-          "pivot": [0, 20, 18],
+          "pivot": [
+            0,
+            20,
+            18
+          ],
           "cubes": [
-            { "origin": [-5, 16, 18], "size": [10, 8, 30], "uv": [60, 84] }
+            {
+              "origin": [
+                -5,
+                16,
+                18
+              ],
+              "size": [
+                10,
+                8,
+                30
+              ],
+              "uv": [
+                113,
+                0
+              ]
+            }
           ]
         }
       ]

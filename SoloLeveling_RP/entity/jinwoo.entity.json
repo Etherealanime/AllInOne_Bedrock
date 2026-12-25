@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sl:jinwoo",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/jinwoo"
+      },
+      "geometry": {
+        "default": "geometry.sl.jinwoo_highpoly"
+      },
+      "animations": {
+        "jinwoo_core": "controller.animation.sl.jinwoo_core",
+        "coat_sway": "animation.sl.jinwoo.coat_sway",
+        "idle_breath": "animation.sl.jinwoo.idle_breath",
+        "hit_react": "animation.sl.jinwoo.hit_react",
+        "dual_slash": "animation.sl.jinwoo.dual_slash",
+        "arise_cast": "animation.sl.jinwoo.arise_cast",
+        "arise_kneel": "animation.sl.jinwoo.arise_kneel"
+      },
+      "scripts": {
+        "animate": [
+          "jinwoo_core"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#0B0C10",
+        "overlay_color": "#00D9FF"
+      }
+    }
+  }
+}

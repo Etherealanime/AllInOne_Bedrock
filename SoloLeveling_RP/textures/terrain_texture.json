@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "solo_leveling",
+  "texture_name": "atlas.terrain",
+  "texture_data": {
+    "sl_gate_barrier": {
+      "textures": "textures/blocks/gate_barrier"
+    }
+  }
+}

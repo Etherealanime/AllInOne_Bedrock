@@ -3,11 +3,35 @@
   "minecraft:client_entity": {
     "description": {
       "identifier": "sl:architect",
-      "materials": { "default": "entity_alphatest" },
-      "textures": { "default": "textures/entity/architect" },
-      "geometry": { "default": "geometry.sl.architect" },
-      "render_controllers": ["controller.render.default"],
-      "spawn_egg": { "base_color": "#2C2838", "overlay_color": "#B070FF" }
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/architect"
+      },
+      "geometry": {
+        "default": "geometry.sl.architect_highpoly"
+      },
+      "animations": {
+        "boss_core": "controller.animation.sl.boss_core",
+        "idle_breathe": "animation.sl.boss.idle_breathe",
+        "heavy_telegraph": "animation.sl.boss.heavy_telegraph",
+        "lunge_telegraph": "animation.sl.boss.lunge_telegraph",
+        "stagger": "animation.sl.boss.stagger",
+        "six_arm_focus": "animation.sl.itarim.six_arm_focus"
+      },
+      "scripts": {
+        "animate": [
+          "boss_core"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#2C2838",
+        "overlay_color": "#B070FF"
+      }
     }
   }
 }

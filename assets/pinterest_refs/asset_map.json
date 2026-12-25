@@ -1,0 +1,1329 @@
+{
+  "repo": "Etherealanime/AllInOne_Bedrock",
+  "pack": "SoloLeveling_RP",
+  "generated": "2026-12-25",
+  "rules": [
+    "Pinterest first",
+    "only template/original art; never copy anime frames or pin images",
+    "unmapped assets are stubs flagged for manual artist replacement"
+  ],
+  "assets": [
+    {
+      "asset": "textures/items/baruka_dagger.png",
+      "path": "SoloLeveling_RP/textures/items/baruka_dagger.png",
+      "category": "item-icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 6774,
+      "sub_1kb": false,
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_baruka_dagger",
+          "query": "solo leveling baruka dagger",
+          "pin_number": 2,
+          "pin_id": "e1_AfqPShwyXGFKwrDAQcsM3Dv2fHzYuBqNIfFuf3w3yJY8abMnwI1O",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShwyXGFKwrDAQcsM3Dv2fHzYuBqNIfFuf3w3yJY8abMnwI1O/",
+          "title": "Baruka's dagger from solo leveling foam replica",
+          "description": "A high-density foam replica of Baruka's dagger from solo leveling",
+          "element_taken": "pale ice-blue single-edged curved blade, dark grip and guard proportions"
+        },
+        {
+          "query_slug": "solo_leveling_baruka_dagger",
+          "query": "solo leveling baruka dagger",
+          "pin_number": 8,
+          "pin_id": "e1_AfqPShzTShnB5spwyKG1Rx9SCW80rsskIZWcuuA17J6gnimQLXB8pQ",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShzTShnB5spwyKG1Rx9SCW80rsskIZWcuuA17J6gnimQLXB8pQ/",
+          "title": "Baruka's Dagger",
+          "description": "",
+          "element_taken": "white-to-blue blade gradient and short crossguard silhouette"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+    },
+    {
+      "asset": "textures/items/broken_hunter_dagger.png",
+      "path": "SoloLeveling_RP/textures/items/broken_hunter_dagger.png",
+      "category": "item-icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 6570,
+      "sub_1kb": false,
+      "status": "stub",
+      "pins": [],
+      "suggested_query": "solo leveling broken hunter dagger",
+      "notes": "No dedicated Pinterest pin found in the 27 queries; generic dagger assortments are not an explicit mapping. Manual artist replacement required after a pin is verified."
+    },
+    {
+      "asset": "textures/items/demon_king_daggers.png",
+      "path": "SoloLeveling_RP/textures/items/demon_king_daggers.png",
+      "category": "item-icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 11023,
+      "sub_1kb": false,
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_demon_king_daggers",
+          "query": "solo leveling demon king daggers",
+          "pin_number": 14,
+          "pin_id": "e1_AfqPShxMkUSgHVdcx9iKnMEA-rO4H9-jgYHfLlX8_q6h1wLOgy91",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShxMkUSgHVdcx9iKnMEA-rO4H9-jgYHfLlX8_q6h1wLOgy91/",
+          "title": "DemonKing-Daggers - Solo Leveling",
+          "description": "Printready 3D Model",
+          "element_taken": "black/red jagged dagger with gold guard and red aura accents"
+        },
+        {
+          "query_slug": "solo_leveling_demon_king_daggers",
+          "query": "solo leveling demon king daggers",
+          "pin_number": 10,
+          "pin_id": "e1_AfqPShxUCMPSTSAQW4cEOaTHDo5_ar1y1lBcySIbabayzHTNqPBN",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShxUCMPSTSAQW4cEOaTHDo5_ar1y1lBcySIbabayzHTNqPBN/",
+          "title": "",
+          "description": "",
+          "element_taken": "paired twin-dagger layout (two crossed blades)"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+    },
+    {
+      "asset": "textures/items/demon_king_longsword.png",
+      "path": "SoloLeveling_RP/textures/items/demon_king_longsword.png",
+      "category": "item-icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 7730,
+      "sub_1kb": false,
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_demon_king_longsword",
+          "query": "solo leveling demon king longsword",
+          "pin_number": 1,
+          "pin_id": "e1_AfqPShyqQlcIq57hK5d7H8Tne3er1xiW0D_tbFqN_ybu-_idJXqQ",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShyqQlcIq57hK5d7H8Tne3er1xiW0D_tbFqN_ybu-_idJXqQ/",
+          "title": "DEMON KING'S LONGSWORD - SOLO LEVELING - SUNG JINWOO - LIFE SIZE PROP - BARAN'S SWORD",
+          "description": "",
+          "element_taken": "long blue crystal longsword silhouette, crossguard and pommel shape"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+    },
+    {
+      "asset": "textures/items/elixir_of_life.png",
+      "path": "SoloLeveling_RP/textures/items/elixir_of_life.png",
+      "category": "item-icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 6727,
+      "sub_1kb": false,
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_elixir_of_life",
+          "query": "solo leveling elixir of life",
+          "pin_number": 3,
+          "pin_id": "e1_AfqPShyN2a9XgKxFbp7LMRwBibZBmjolQ7yeumsRkpzqv1OF2YuANw",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShyN2a9XgKxFbp7LMRwBibZBmjolQ7yeumsRkpzqv1OF2YuANw/",
+          "title": "Elixir of Life (UE17BT/SLG-1-037) (UE17BT: SOLO LEVELING) - Moderately Played",
+          "description": "Rarity: Common Number: UE17BT/SLG-1-037 Description: Add up to one character card with 4000 or less base BP from your sideline to your hand.",
+          "element_taken": "hand-held red/blue vial shape and glowing liquid"
+        },
+        {
+          "query_slug": "solo_leveling_elixir_of_life",
+          "query": "solo leveling elixir of life",
+          "pin_number": 1,
+          "pin_id": "e1_AfqPShzwrli_g3dkocW3Fo-Gd6SUWKU6J-nsaKsy9SJT9b2rKE_B8Q",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShzwrli_g3dkocW3Fo-Gd6SUWKU6J-nsaKsy9SJT9b2rKE_B8Q/",
+          "title": "",
+          "description": "",
+          "element_taken": "ornate vial pair / red-blue glow palette"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+    },
+    {
+      "asset": "textures/items/igris_greatsword.png",
+      "path": "SoloLeveling_RP/textures/items/igris_greatsword.png",
+      "category": "item-icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 7758,
+      "sub_1kb": false,
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_igris_greatsword",
+          "query": "solo leveling igris greatsword",
+          "pin_number": 1,
+          "pin_id": "e1_AfqPShx8zsVb8XeCx8PMVxvodmdrz6ajJ8cS2kQ6C_HdlKC49gFYwA",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShx8zsVb8XeCx8PMVxvodmdrz6ajJ8cS2kQ6C_HdlKC49gFYwA/",
+          "title": "Solo Levelling Igris Blood-Red Knight Metal Greatsword",
+          "description": "Pulled straight from Solo Leveling, this blade is built to dominate. The deep red finish, the broad, imposing form, the sheer scale — it’s d",
+          "element_taken": "red/gold greatsword blade shape with crimson flame crest and dark grip"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+    },
+    {
+      "asset": "textures/items/instant_dungeon_key.png",
+      "path": "SoloLeveling_RP/textures/items/instant_dungeon_key.png",
+      "category": "item-icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 7057,
+      "sub_1kb": false,
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_instant_dungeon_key",
+          "query": "solo leveling instant dungeon key",
+          "pin_number": 1,
+          "pin_id": "e1_AfqPShx6niDYMAw49dL1lkgAwQPEajawce7yxvWhuzR2SNcNEvUp",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShx6niDYMAw49dL1lkgAwQPEajawce7yxvWhuzR2SNcNEvUp/",
+          "title": "Idol of Oblivion (Instant Dungeon Key)",
+          "description": "",
+          "element_taken": "dark ornate key silhouette inside blue UI card"
+        },
+        {
+          "query_slug": "solo_leveling_instant_dungeon_key",
+          "query": "solo leveling instant dungeon key",
+          "pin_number": 2,
+          "pin_id": "e1_AfqPShza6VMUqpN2WRqk9tDyGtv0YZL2zpARg3y_mgJMZI2GdJ6G",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShza6VMUqpN2WRqk9tDyGtv0YZL2zpARg3y_mgJMZI2GdJ6G/",
+          "title": "Solo leveling 2",
+          "description": "Solo leveling 2",
+          "element_taken": "black key with blue glow held in hand (shape/glow)"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+    },
+    {
+      "asset": "textures/items/kamish_wrath.png",
+      "path": "SoloLeveling_RP/textures/items/kamish_wrath.png",
+      "category": "item-icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 8215,
+      "sub_1kb": false,
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_kamish_wrath",
+          "query": "solo leveling kamish wrath",
+          "pin_number": 1,
+          "pin_id": "e1_AfqPShxLnuEAVFP4veLDa-yMZLT-uoh7Ol5YLpEug0AibtEXjfTF",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShxLnuEAVFP4veLDa-yMZLT-uoh7Ol5YLpEug0AibtEXjfTF/",
+          "title": "Kamish’s Wrath",
+          "description": "",
+          "element_taken": "red-orange flame-crested dagger blade and jagged contour"
+        },
+        {
+          "query_slug": "solo_leveling_kamish_wrath",
+          "query": "solo leveling kamish wrath",
+          "pin_number": 5,
+          "pin_id": "e1_AfqPShyJruvxdya5eek4DP-efGgJjS2MID6kmeAYrWafMdO3jjzi",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShyJruvxdya5eek4DP-efGgJjS2MID6kmeAYrWafMdO3jjzi/",
+          "title": "Kamish’s Wrath Black Guard",
+          "description": "Solo Leveling | STL de 90 cm |",
+          "element_taken": "red-to-black blade gradient and dark guard"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+    },
+    {
+      "asset": "textures/items/kasaka_fang.png",
+      "path": "SoloLeveling_RP/textures/items/kasaka_fang.png",
+      "category": "item-icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 7809,
+      "sub_1kb": false,
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_kasaka_fang",
+          "query": "solo leveling kasaka fang",
+          "pin_number": 1,
+          "pin_id": "e1_AfqPShwG3gWnoz5bJxZSTgWkK8n-3Qt9WEVsHlkE5j7f3XTFdj6T",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShwG3gWnoz5bJxZSTgWkK8n-3Qt9WEVsHlkE5j7f3XTFdj6T/",
+          "title": "Kasaka's Venom Fang Dagger",
+          "description": "Solo Leveling | Kasaka's Venom Fang is a dagger that Jin-woo obtained as one of his drop items after killing Blue Venom-Fanged Kasaka.  ——— #anime #manhwa #",
+          "element_taken": "pale curved fang-shaped blade with gold guard"
+        },
+        {
+          "query_slug": "solo_leveling_kasaka_fang",
+          "query": "solo leveling kasaka fang",
+          "pin_number": 7,
+          "pin_id": "e1_AfqPShwNYH7OJ4vCpa1gtzzu6ff4gO_A9Gg9IZ06WywAdO2-A6ok",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShwNYH7OJ4vCpa1gtzzu6ff4gO_A9Gg9IZ06WywAdO2-A6ok/",
+          "title": "Kasaka’s Venom Fang Sword – Solo Leveling – Jinwoo STL",
+          "description": "Kasaka’s Venom Fang Sword – Solo Leveling – Jinwoo STL",
+          "element_taken": "venom-green / purple accent glow"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+    },
+    {
+      "asset": "textures/items/knight_killer.png",
+      "path": "SoloLeveling_RP/textures/items/knight_killer.png",
+      "category": "item-icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 7320,
+      "sub_1kb": false,
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_knight_killer_dagger",
+          "query": "solo leveling knight killer dagger",
+          "pin_number": 1,
+          "pin_id": "e1_AfqPShxMXBni8LucXqbIK3pEAM37vyPy_noFrZ3xJiL2mu-v1W4sDQ",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShxMXBni8LucXqbIK3pEAM37vyPy_noFrZ3xJiL2mu-v1W4sDQ/",
+          "title": "Solo leveling",
+          "description": "sung Jin-Woo knight killer dagger",
+          "element_taken": "red/black jagged dagger silhouette and hooked spine"
+        },
+        {
+          "query_slug": "solo_leveling_knight_killer_dagger",
+          "query": "solo leveling knight killer dagger",
+          "pin_number": 6,
+          "pin_id": "e1_AfqPShxbrymI52Nb9f947YEpM7K9VF032MeMr3VT5lUj461UEeth",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShxbrymI52Nb9f947YEpM7K9VF032MeMr3VT5lUj461UEeth/",
+          "title": "Knight Killer - Solo leveling",
+          "description": "",
+          "element_taken": "crimson edge highlight with dark grip"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+    },
+    {
+      "asset": "textures/items/orb_of_avarice.png",
+      "path": "SoloLeveling_RP/textures/items/orb_of_avarice.png",
+      "category": "item-icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 8859,
+      "sub_1kb": false,
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_orb_of_avarice",
+          "query": "solo leveling orb of avarice",
+          "pin_number": 2,
+          "pin_id": "e1_AfqPShyRZbFUcyUiq66WZSvadnxJta_RdHvWYwX82gIrL7DSx0aB",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShyRZbFUcyUiq66WZSvadnxJta_RdHvWYwX82gIrL7DSx0aB/",
+          "title": "",
+          "description": "",
+          "element_taken": "dark sphere with magenta/violet inner glow"
+        },
+        {
+          "query_slug": "solo_leveling_orb_of_avarice",
+          "query": "solo leveling orb of avarice",
+          "pin_number": 3,
+          "pin_id": "e1_AfqPShzZtfcWDslsoCmWOMus-QkTzUvMVF5reGQhlpZzZh3-7e9R",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShzZtfcWDslsoCmWOMus-QkTzUvMVF5reGQhlpZzZh3-7e9R/",
+          "title": "Orb of avarice - Solo Leveling",
+          "description": "Si vous avez le temps, je vous conseille d'allez jeter un coup d’œil sur Solo Leveling. ;)",
+          "element_taken": "item-card orb framing and magenta core palette"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+    },
+    {
+      "asset": "textures/items/pov_toggle.png",
+      "path": "SoloLeveling_RP/textures/items/pov_toggle.png",
+      "category": "item-icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 5085,
+      "sub_1kb": false,
+      "status": "stub",
+      "pins": [],
+      "suggested_query": "solo leveling system interface blue button icon",
+      "notes": "Original utility icon (non-canon dual-POV toggle); no matching pin in the 27 queries. Manual artist replacement required after a pin is verified."
+    },
+    {
+      "asset": "textures/items/sprint_tracker_ring.png",
+      "path": "SoloLeveling_RP/textures/items/sprint_tracker_ring.png",
+      "category": "item-icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 11315,
+      "sub_1kb": false,
+      "status": "stub",
+      "pins": [],
+      "suggested_query": "solo leveling sprint tracker ring",
+      "notes": "No dedicated Pinterest pin found in the 27 queries. Manual artist replacement required after a pin is verified."
+    },
+    {
+      "asset": "textures/items/system_tablet.png",
+      "path": "SoloLeveling_RP/textures/items/system_tablet.png",
+      "category": "item-icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 3087,
+      "sub_1kb": false,
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_system_tablet",
+          "query": "solo leveling system tablet",
+          "pin_number": 1,
+          "pin_id": "e1_AfqPShwaFdNmqZgQ4OqZnf1bjHiVmpDbFU_VA_He82F9aZq_VutR",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShwaFdNmqZgQ4OqZnf1bjHiVmpDbFU_VA_He82F9aZq_VutR/",
+          "title": "Solo Leveling Daily Quest System Wallpaper",
+          "description": "Blue Neon Quest Info Panel | Anime Gaming Aesthetic 4K | Step into the world of Solo Leveling with this stunning Daily Quest System inspired wallpaper. Featuring a futuristic blue neon interface, g",
+          "element_taken": "blue neon quest/status panel frame and header layout"
+        },
+        {
+          "query_slug": "solo_leveling_system_tablet",
+          "query": "solo leveling system tablet",
+          "pin_number": 7,
+          "pin_id": "e1_AfqPShyiYSoVg3IPWEDtammLrMrstYH21RfhJ84ymrz5kko18_r0DA",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShyiYSoVg3IPWEDtammLrMrstYH21RfhJ84ymrz5kko18_r0DA/",
+          "title": "Hunter Rank System - Solo Leveling Life Management Template",
+          "description": "⚔️ | Hunter's Awakening System 📈 | Level Up Daily. Unlock Your Potential. 🚀 | Begin Your Evolution Journey ( Check the Tagged product below",
+          "element_taken": "blue system HUD panel sections and icon grid"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+    },
+    {
+      "asset": "textures/items/training_mat.png",
+      "path": "SoloLeveling_RP/textures/items/training_mat.png",
+      "category": "item-icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 2609,
+      "sub_1kb": false,
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_training_mat",
+          "query": "solo leveling training mat",
+          "pin_number": 1,
+          "pin_id": "e1_AfqPShxJdIYm-Br8NtwOrn4krVxJAWTnKZutI48H3xXvdxTsJEo4RQ",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShxJdIYm-Br8NtwOrn4krVxJAWTnKZutI48H3xXvdxTsJEo4RQ/",
+          "title": "Shadow King: Sung Jinwoo MousePad",
+          "description": "Material: Rubber and Fabric Size: 31\" x 15\" Anti-Slip Stability for Every Session Stylish and Functional for Any Space",
+          "element_taken": "desk-mat proportions and dark blue/purple Solo Leveling surface treatment"
+        },
+        {
+          "query_slug": "solo_leveling_training_mat",
+          "query": "solo leveling training mat",
+          "pin_number": 7,
+          "pin_id": "e1_AfqPShzASaHyFaIuYC6LUD-vCbun5tJeR_9-ZS2Fc-olU4UDAf7qcA",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShzASaHyFaIuYC6LUD-vCbun5tJeR_9-ZS2Fc-olU4UDAf7qcA/",
+          "title": "Level Up Desk Mat Extra Large Gaming Mouse Pad Solo Leveling Anime HUD Design",
+          "description": "Level Up Desk Mat Extra Large Gaming Mouse Pad Solo Leveling Anime HUD Design Elevate your gaming setup or home office with this high-tech R",
+          "element_taken": "rolled/rectangular mat layout with HUD-style printed panel"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+    },
+    {
+      "asset": "textures/entity/antares_ender_dragon.png",
+      "path": "SoloLeveling_RP/textures/entity/antares_ender_dragon.png",
+      "category": "entity-texture",
+      "width": 256,
+      "height": 256,
+      "bytes": 2939,
+      "sub_1kb": false,
+      "status": "stub",
+      "pins": [],
+      "suggested_query": "solo leveling antares dragon monarch",
+      "notes": "No dedicated Antares pin found; dragon pins returned by kamish_wrath are Kamish, not Antares. Manual artist replacement required after a pin is verified."
+    },
+    {
+      "asset": "textures/entity/architect.png",
+      "path": "SoloLeveling_RP/textures/entity/architect.png",
+      "category": "entity-texture",
+      "width": 128,
+      "height": 128,
+      "bytes": 1744,
+      "sub_1kb": false,
+      "status": "stub",
+      "pins": [],
+      "suggested_query": "solo leveling architect kandiaru statue",
+      "notes": "No dedicated pin found in the 27 queries. Manual artist replacement required after a pin is verified."
+    },
+    {
+      "asset": "textures/entity/baran.png",
+      "path": "SoloLeveling_RP/textures/entity/baran.png",
+      "category": "entity-texture",
+      "width": 128,
+      "height": 128,
+      "bytes": 1702,
+      "sub_1kb": false,
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_demon_king_longsword",
+          "query": "solo leveling demon king longsword",
+          "pin_number": 3,
+          "pin_id": "e1_AfqPShwcG266bM2iVk7VvAZkyOldNXcFgJYFfRmfnDUb3azMLGMr",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShwcG266bM2iVk7VvAZkyOldNXcFgJYFfRmfnDUb3azMLGMr/",
+          "title": "Baran",
+          "description": "",
+          "element_taken": "Baran character: horned demon-king crown, dark armor and red-black palette"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+    },
+    {
+      "asset": "textures/entity/baruka.png",
+      "path": "SoloLeveling_RP/textures/entity/baruka.png",
+      "category": "entity-texture",
+      "width": 64,
+      "height": 64,
+      "bytes": 749,
+      "sub_1kb": true,
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_baruka_dagger",
+          "query": "solo leveling baruka dagger",
+          "pin_number": 9,
+          "pin_id": "e1_AfqPShwrIr7MYvKoEmQKQy2XCscLmDEXEN2n2ie5ScA-1g5Cd6kO",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShwrIr7MYvKoEmQKQy2XCscLmDEXEN2n2ie5ScA-1g5Cd6kO/",
+          "title": "",
+          "description": "",
+          "element_taken": "Baruka: white spiked hair, pale ice-blue skin, snow atmosphere"
+        },
+        {
+          "query_slug": "solo_leveling_baruka_dagger",
+          "query": "solo leveling baruka dagger",
+          "pin_number": 12,
+          "pin_id": "e1_AfqPShz-0BWFZU668hDw3nkiaK1Rr4CO8VU8558K8Z0lSJNRJACL",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShz-0BWFZU668hDw3nkiaK1Rr4CO8VU8558K8Z0lSJNRJACL/",
+          "title": "Baruka - Solo Leveling",
+          "description": "Anime: Solo Leveling Season 2 ( 나 혼자만 레벨업 ) Ep - 2 __________________________________________________________ | Solo Leveling | 나 혼자만 레벨업 |",
+          "element_taken": "Baruka: white/ice-blue outfit silhouette and agile build"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+    },
+    {
+      "asset": "textures/entity/beru.png",
+      "path": "SoloLeveling_RP/textures/entity/beru.png",
+      "category": "entity-texture",
+      "width": 128,
+      "height": 128,
+      "bytes": 1498,
+      "sub_1kb": false,
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_beru_ant_king",
+          "query": "solo leveling beru ant king",
+          "pin_number": 2,
+          "pin_id": "e1_AfqPShx47R-uDU1crs1J6Es9g_uF6Aj3_C_MMZIL_TwyfodVY9f_bA",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShx47R-uDU1crs1J6Es9g_uF6Aj3_C_MMZIL_TwyfodVY9f_bA/",
+          "title": "BERU — THE ANT KING 👑🔥",
+          "description": "Solo Leveling | BERU — THE ANT KING 👑🔥 The legendary shadow warrior from Solo Leveling, brought to life with an epic dark-fantasy aesthetic. 🖤⚔️ Powerful, f",
+          "element_taken": "Ant King Beru: insectoid ant head/limbs, carapace plates, purple-red glow"
+        },
+        {
+          "query_slug": "solo_leveling_beru_ant_king",
+          "query": "solo leveling beru ant king",
+          "pin_number": 5,
+          "pin_id": "e1_AfqPShzJWw0DIAy2XnSeb8AEqr-OlTSeN6q93Bh3R8IfO0PKncn5jw",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShzJWw0DIAy2XnSeb8AEqr-OlTSeN6q93Bh3R8IfO0PKncn5jw/",
+          "title": "BERU — The Shadow Ant King",
+          "description": "A breathtaking dark fantasy masterpiece inspired by Solo Leveling, featuring Beru, the fearsome Shadow Ant King and one of the Shadow Monarc",
+          "element_taken": "shadow Beru: dark wing/limb silhouette and violet energy"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+    },
+    {
+      "asset": "textures/entity/cerberus.png",
+      "path": "SoloLeveling_RP/textures/entity/cerberus.png",
+      "category": "entity-texture",
+      "width": 128,
+      "height": 128,
+      "bytes": 2451,
+      "sub_1kb": false,
+      "status": "stub",
+      "pins": [],
+      "suggested_query": "solo leveling cerberus demon castle guardian",
+      "notes": "No dedicated pin found in the 27 queries. Manual artist replacement required after a pin is verified."
+    },
+    {
+      "asset": "textures/entity/cha_haein.png",
+      "path": "SoloLeveling_RP/textures/entity/cha_haein.png",
+      "category": "entity-texture",
+      "width": 64,
+      "height": 64,
+      "bytes": 752,
+      "sub_1kb": true,
+      "status": "stub",
+      "pins": [],
+      "suggested_query": "solo leveling cha hae-in",
+      "notes": "No dedicated pin found in the 27 queries. Manual artist replacement required after a pin is verified."
+    },
+    {
+      "asset": "textures/entity/goto_ryuji.png",
+      "path": "SoloLeveling_RP/textures/entity/goto_ryuji.png",
+      "category": "entity-texture",
+      "width": 64,
+      "height": 64,
+      "bytes": 730,
+      "sub_1kb": true,
+      "status": "stub",
+      "pins": [],
+      "suggested_query": "solo leveling goto ryuji",
+      "notes": "No dedicated pin found in the 27 queries. Manual artist replacement required after a pin is verified."
+    },
+    {
+      "asset": "textures/entity/hwang_dongsoo.png",
+      "path": "SoloLeveling_RP/textures/entity/hwang_dongsoo.png",
+      "category": "entity-texture",
+      "width": 64,
+      "height": 64,
+      "bytes": 809,
+      "sub_1kb": true,
+      "status": "stub",
+      "pins": [],
+      "suggested_query": "solo leveling hwang dongsoo",
+      "notes": "No dedicated pin found in the 27 queries. Manual artist replacement required after a pin is verified."
+    },
+    {
+      "asset": "textures/entity/igris.png",
+      "path": "SoloLeveling_RP/textures/entity/igris.png",
+      "category": "entity-texture",
+      "width": 128,
+      "height": 128,
+      "bytes": 1401,
+      "sub_1kb": false,
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_igris",
+          "query": "solo leveling igris",
+          "pin_number": 3,
+          "pin_id": "e1_AfqPShy29WP8qkVuHyUBcQCZ5SaxqxowgWPfxaJIPWExoRhxQSit",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShy29WP8qkVuHyUBcQCZ5SaxqxowgWPfxaJIPWExoRhxQSit/",
+          "title": "Igris Solo Leveling Anime",
+          "description": "Feel free to use my images as wallpapers, for inspiration, or to explore new editing ideas. ✨  If you share them on social media as they are",
+          "element_taken": "Igris: crimson plumed knight armor, visor and shoulder guards"
+        },
+        {
+          "query_slug": "solo_leveling_igris",
+          "query": "solo leveling igris",
+          "pin_number": 24,
+          "pin_id": "e1_AfqPShxnZmrIBeDs_6fK8NwhOFlqmYLArlh8hkpkKT5ALzJcqSQM",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShxnZmrIBeDs_6fK8NwhOFlqmYLArlh8hkpkKT5ALzJcqSQM/",
+          "title": "Red knight \"IGRIS\" credit : freiart",
+          "description": "Solo leveling #anime",
+          "element_taken": "crimson armor with red glow accents and long red plume"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+    },
+    {
+      "asset": "textures/entity/itarim_avatar.png",
+      "path": "SoloLeveling_RP/textures/entity/itarim_avatar.png",
+      "category": "entity-texture",
+      "width": 128,
+      "height": 128,
+      "bytes": 1529,
+      "sub_1kb": false,
+      "status": "stub",
+      "pins": [],
+      "suggested_query": "solo leveling itarim avatar",
+      "notes": "No dedicated pin found in the 27 queries. Manual artist replacement required after a pin is verified."
+    },
+    {
+      "asset": "textures/entity/jinwoo.png",
+      "path": "SoloLeveling_RP/textures/entity/jinwoo.png",
+      "category": "entity-texture",
+      "width": 128,
+      "height": 128,
+      "bytes": 1619,
+      "sub_1kb": false,
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_sung_jinwoo",
+          "query": "solo leveling sung jinwoo",
+          "pin_number": 4,
+          "pin_id": "e1_AfqPShyUmFEGislGoinfrR12_NSdhGlDNqZ9qw9g_25giOYZh79r",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShyUmFEGislGoinfrR12_NSdhGlDNqZ9qw9g_25giOYZh79r/",
+          "title": "Solo Leveling Sung Jin Woo ❤️‍🔥",
+          "description": "#sololevelingmanhwa #sololevelingedit #sololevelingseason2 #sololevelingarise",
+          "element_taken": "Jinwoo face/hair: black hair, sharp eyes, pale skin"
+        },
+        {
+          "query_slug": "solo_leveling_sung_jinwoo",
+          "query": "solo leveling sung jinwoo",
+          "pin_number": 20,
+          "pin_id": "e1_AfqPShy4lhASgrPaUQ-HpT4eLrgu_MYcedGTSqk1vMY88iRIQWgk",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShy4lhASgrPaUQ-HpT4eLrgu_MYcedGTSqk1vMY88iRIQWgk/",
+          "title": "Solo Leveling",
+          "description": "Sung Jinwoo Wallpaper HD |",
+          "element_taken": "Jinwoo full-body: black shirt/trousers silhouette and build"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+    },
+    {
+      "asset": "textures/entity/kang_taeshik.png",
+      "path": "SoloLeveling_RP/textures/entity/kang_taeshik.png",
+      "category": "entity-texture",
+      "width": 64,
+      "height": 64,
+      "bytes": 739,
+      "sub_1kb": true,
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_kasaka_fang",
+          "query": "solo leveling kasaka fang",
+          "pin_number": 10,
+          "pin_id": "e1_AfqPShzL80jFh1Q8mdoWNFqkusQIlwJqiwonWcVP9FKcJ7xEHRIe",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShzL80jFh1Q8mdoWNFqkusQIlwJqiwonWcVP9FKcJ7xEHRIe/",
+          "title": "kang teashik",
+          "description": "#kangteashik #kang #anime #sololevelingedit  #sololeving",
+          "element_taken": "Kang Taeshik: purple hair, dark hunter outfit silhouette"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+    },
+    {
+      "asset": "textures/entity/kasaka.png",
+      "path": "SoloLeveling_RP/textures/entity/kasaka.png",
+      "category": "entity-texture",
+      "width": 128,
+      "height": 128,
+      "bytes": 2330,
+      "sub_1kb": false,
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_kasaka_fang",
+          "query": "solo leveling kasaka fang",
+          "pin_number": 2,
+          "pin_id": "e1_AfqPShwa9Ztnx-szMreoF7zOjPifUbK8JhPVeJn6wTzGxnhZ4a4l",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShwa9Ztnx-szMreoF7zOjPifUbK8JhPVeJn6wTzGxnhZ4a4l/",
+          "title": "Kasaka",
+          "description": "",
+          "element_taken": "Kasaka: blue serpentine head, glowing eyes and scales"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+    },
+    {
+      "asset": "textures/entity/lee_joohee.png",
+      "path": "SoloLeveling_RP/textures/entity/lee_joohee.png",
+      "category": "entity-texture",
+      "width": 64,
+      "height": 64,
+      "bytes": 687,
+      "sub_1kb": true,
+      "status": "stub",
+      "pins": [],
+      "suggested_query": "solo leveling lee joohee",
+      "notes": "No dedicated pin found in the 27 queries. Manual artist replacement required after a pin is verified."
+    },
+    {
+      "asset": "textures/entity/rakan.png",
+      "path": "SoloLeveling_RP/textures/entity/rakan.png",
+      "category": "entity-texture",
+      "width": 128,
+      "height": 128,
+      "bytes": 1455,
+      "sub_1kb": false,
+      "status": "stub",
+      "pins": [],
+      "suggested_query": "solo leveling rakan demon noble",
+      "notes": "No dedicated pin found in the 27 queries. Manual artist replacement required after a pin is verified."
+    },
+    {
+      "asset": "textures/entity/shadow_beru.png",
+      "path": "SoloLeveling_RP/textures/entity/shadow_beru.png",
+      "category": "entity-texture",
+      "width": 128,
+      "height": 128,
+      "bytes": 1501,
+      "sub_1kb": false,
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_beru_ant_king",
+          "query": "solo leveling beru ant king",
+          "pin_number": 5,
+          "pin_id": "e1_AfqPShzJWw0DIAy2XnSeb8AEqr-OlTSeN6q93Bh3R8IfO0PKncn5jw",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShzJWw0DIAy2XnSeb8AEqr-OlTSeN6q93Bh3R8IfO0PKncn5jw/",
+          "title": "BERU — The Shadow Ant King",
+          "description": "A breathtaking dark fantasy masterpiece inspired by Solo Leveling, featuring Beru, the fearsome Shadow Ant King and one of the Shadow Monarc",
+          "element_taken": "Shadow Beru: ant-king horned silhouette and dark carapace"
+        },
+        {
+          "query_slug": "solo_leveling_shadow_soldier",
+          "query": "solo leveling shadow soldier",
+          "pin_number": 13,
+          "pin_id": "e1_AfqPShwm6TJ_pTSmKnurMHX-BAWLzwbTok1InkmaS17mN7a6jKI_",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShwm6TJ_pTSmKnurMHX-BAWLzwbTok1InkmaS17mN7a6jKI_/",
+          "title": "",
+          "description": "",
+          "element_taken": "shadow palette: black/violet body with purple rim glow"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+    },
+    {
+      "asset": "textures/entity/shadow_igris.png",
+      "path": "SoloLeveling_RP/textures/entity/shadow_igris.png",
+      "category": "entity-texture",
+      "width": 128,
+      "height": 128,
+      "bytes": 1406,
+      "sub_1kb": false,
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_igris",
+          "query": "solo leveling igris",
+          "pin_number": 3,
+          "pin_id": "e1_AfqPShy29WP8qkVuHyUBcQCZ5SaxqxowgWPfxaJIPWExoRhxQSit",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShy29WP8qkVuHyUBcQCZ5SaxqxowgWPfxaJIPWExoRhxQSit/",
+          "title": "Igris Solo Leveling Anime",
+          "description": "Feel free to use my images as wallpapers, for inspiration, or to explore new editing ideas. ✨  If you share them on social media as they are",
+          "element_taken": "Shadow Igris: knight helmet, plume and armor plate layout"
+        },
+        {
+          "query_slug": "solo_leveling_shadow_soldier",
+          "query": "solo leveling shadow soldier",
+          "pin_number": 13,
+          "pin_id": "e1_AfqPShwm6TJ_pTSmKnurMHX-BAWLzwbTok1InkmaS17mN7a6jKI_",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShwm6TJ_pTSmKnurMHX-BAWLzwbTok1InkmaS17mN7a6jKI_/",
+          "title": "",
+          "description": "",
+          "element_taken": "shadow palette: black/violet body with purple rim glow"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+    },
+    {
+      "asset": "textures/entity/shadow_soldier.png",
+      "path": "SoloLeveling_RP/textures/entity/shadow_soldier.png",
+      "category": "entity-texture",
+      "width": 64,
+      "height": 64,
+      "bytes": 702,
+      "sub_1kb": true,
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_shadow_soldier",
+          "query": "solo leveling shadow soldier",
+          "pin_number": 13,
+          "pin_id": "e1_AfqPShwm6TJ_pTSmKnurMHX-BAWLzwbTok1InkmaS17mN7a6jKI_",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShwm6TJ_pTSmKnurMHX-BAWLzwbTok1InkmaS17mN7a6jKI_/",
+          "title": "",
+          "description": "",
+          "element_taken": "Shadow soldier: full-body black/violet armored minion with purple flames"
+        },
+        {
+          "query_slug": "solo_leveling_shadow_soldier",
+          "query": "solo leveling shadow soldier",
+          "pin_number": 1,
+          "pin_id": "e1_AfqPShxXA3O4kqSUMOhXNy9L9_oBY57z-9rwUqitg6Tu0YNFsRuJ7g",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShxXA3O4kqSUMOhXNy9L9_oBY57z-9rwUqitg6Tu0YNFsRuJ7g/",
+          "title": "",
+          "description": "",
+          "element_taken": "shadow soldier: blue-violet glowing eyes/chest core and spiked shoulders"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+    },
+    {
+      "asset": "textures/entity/shadow_tusk.png",
+      "path": "SoloLeveling_RP/textures/entity/shadow_tusk.png",
+      "category": "entity-texture",
+      "width": 64,
+      "height": 64,
+      "bytes": 723,
+      "sub_1kb": true,
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_tusk_shadow",
+          "query": "solo leveling tusk shadow",
+          "pin_number": 15,
+          "pin_id": "e1_AfqPShzgGMhhz3rqDGpmQBhx30Kny5QgLdNkdicHNwKC4n5T0KlN",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShzgGMhhz3rqDGpmQBhx30Kny5QgLdNkdicHNwKC4n5T0KlN/",
+          "title": "tusk",
+          "description": "",
+          "element_taken": "Shadow Tusk: purple mage robes, staff and horned mask silhouette"
+        },
+        {
+          "query_slug": "solo_leveling_tusk_shadow",
+          "query": "solo leveling tusk shadow",
+          "pin_number": 2,
+          "pin_id": "e1_AfqPShzcTdvRZeZ0VJTiEiDgPBJYksPfq5cdb_iMDy3OJZzThdnSFQ",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShzcTdvRZeZ0VJTiEiDgPBJYksPfq5cdb_iMDy3OJZzThdnSFQ/",
+          "title": "Tusk",
+          "description": "",
+          "element_taken": "violet flame aura and dark robe palette"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+    },
+    {
+      "asset": "textures/entity/sillad.png",
+      "path": "SoloLeveling_RP/textures/entity/sillad.png",
+      "category": "entity-texture",
+      "width": 128,
+      "height": 128,
+      "bytes": 1740,
+      "sub_1kb": false,
+      "status": "stub",
+      "pins": [],
+      "suggested_query": "solo leveling sillad ice monarch envoy",
+      "notes": "No dedicated pin found in the 27 queries. Manual artist replacement required after a pin is verified."
+    },
+    {
+      "asset": "textures/entity/song_chiyul.png",
+      "path": "SoloLeveling_RP/textures/entity/song_chiyul.png",
+      "category": "entity-texture",
+      "width": 64,
+      "height": 64,
+      "bytes": 738,
+      "sub_1kb": true,
+      "status": "stub",
+      "pins": [],
+      "suggested_query": "solo leveling song chiyul",
+      "notes": "No dedicated pin found in the 27 queries. Manual artist replacement required after a pin is verified."
+    },
+    {
+      "asset": "textures/entity/statue_of_god.png",
+      "path": "SoloLeveling_RP/textures/entity/statue_of_god.png",
+      "category": "entity-texture",
+      "width": 256,
+      "height": 256,
+      "bytes": 4225,
+      "sub_1kb": false,
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_statue_of_god",
+          "query": "solo leveling statue of god",
+          "pin_number": 2,
+          "pin_id": "e1_AfqPShwMr3MnIkvrdP2FQ2kSL2m7dvKE9Kh5PYTt337cwcvlbj43",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShwMr3MnIkvrdP2FQ2kSL2m7dvKE9Kh5PYTt337cwcvlbj43/",
+          "title": "Solo leveling",
+          "description": "Statue of God",
+          "element_taken": "Statue of God: seated colossal temple statue with wide grin"
+        },
+        {
+          "query_slug": "solo_leveling_statue_of_god",
+          "query": "solo leveling statue of god",
+          "pin_number": 5,
+          "pin_id": "e1_AfqPShxsbQOJCjg0Z_GlwSKBv8RVvbvM8r2ETRY7IqUO0ZkpDHUV",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShxsbQOJCjg0Z_GlwSKBv8RVvbvM8r2ETRY7IqUO0ZkpDHUV/",
+          "title": "The Statue of God",
+          "description": "Solo Leveling – Hyper Realistic Blue Marble Sculpture | A hyper-realistic blue marble interpretation of the Statue of God from Solo Leveling. Glazed porcelain finish, glass-like red eyes, signatur",
+          "element_taken": "blue stone/marble material, red eyes and toothy smile"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+    },
+    {
+      "asset": "textures/entity/sung_jinah.png",
+      "path": "SoloLeveling_RP/textures/entity/sung_jinah.png",
+      "category": "entity-texture",
+      "width": 64,
+      "height": 64,
+      "bytes": 989,
+      "sub_1kb": true,
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_sung_jinah",
+          "query": "solo leveling sung jinah",
+          "pin_number": 1,
+          "pin_id": "e1_AfqPShyUgoeLgbZkw_NQrpqb4V0mBqXlFnxeaXXyp_C9sHMmIc9a",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShyUgoeLgbZkw_NQrpqb4V0mBqXlFnxeaXXyp_C9sHMmIc9a/",
+          "title": "Sung Jinah",
+          "description": "",
+          "element_taken": "Sung Jinah: purple-black ponytail, school uniform with red ribbon"
+        },
+        {
+          "query_slug": "solo_leveling_sung_jinah",
+          "query": "solo leveling sung jinah",
+          "pin_number": 7,
+          "pin_id": "e1_AfqPShx17-9HfhKGN51LAfg9HuyrqCAEZZUuTDTYVc5oEfTxPQrKlA",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShx17-9HfhKGN51LAfg9HuyrqCAEZZUuTDTYVc5oEfTxPQrKlA/",
+          "title": "Sung Jin-ah from Solo Leveling",
+          "description": "",
+          "element_taken": "Jinah: blue blazer/skirt uniform proportions and hair silhouette"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+    },
+    {
+      "asset": "textures/entity/thomas_andre.png",
+      "path": "SoloLeveling_RP/textures/entity/thomas_andre.png",
+      "category": "entity-texture",
+      "width": 128,
+      "height": 128,
+      "bytes": 1478,
+      "sub_1kb": false,
+      "status": "stub",
+      "pins": [],
+      "suggested_query": "solo leveling thomas andre goliath",
+      "notes": "No dedicated pin found in the 27 queries. Manual artist replacement required after a pin is verified."
+    },
+    {
+      "asset": "textures/entity/tusk.png",
+      "path": "SoloLeveling_RP/textures/entity/tusk.png",
+      "category": "entity-texture",
+      "width": 64,
+      "height": 64,
+      "bytes": 766,
+      "sub_1kb": true,
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_tusk_shadow",
+          "query": "solo leveling tusk shadow",
+          "pin_number": 15,
+          "pin_id": "e1_AfqPShzgGMhhz3rqDGpmQBhx30Kny5QgLdNkdicHNwKC4n5T0KlN",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShzgGMhhz3rqDGpmQBhx30Kny5QgLdNkdicHNwKC4n5T0KlN/",
+          "title": "tusk",
+          "description": "",
+          "element_taken": "Tusk: purple-orange robes, horned skull mask and staff"
+        },
+        {
+          "query_slug": "solo_leveling_tusk_shadow",
+          "query": "solo leveling tusk shadow",
+          "pin_number": 12,
+          "pin_id": "e1_AfqPShxnxMnrJ_cnVflIsQOhiesGW59dIX-1gyIYnDpPYDu4OEh6",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShxnxMnrJ_cnVflIsQOhiesGW59dIX-1gyIYnDpPYDu4OEh6/",
+          "title": "tusk",
+          "description": "",
+          "element_taken": "Tusk face: white mane, red mask and blue bead necklace"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+    },
+    {
+      "asset": "textures/entity/woo_jinchul.png",
+      "path": "SoloLeveling_RP/textures/entity/woo_jinchul.png",
+      "category": "entity-texture",
+      "width": 64,
+      "height": 64,
+      "bytes": 735,
+      "sub_1kb": true,
+      "status": "stub",
+      "pins": [],
+      "suggested_query": "solo leveling woo jinchul",
+      "notes": "No dedicated pin found in the 27 queries. Manual artist replacement required after a pin is verified."
+    },
+    {
+      "asset": "textures/entity/yoo_jinho.png",
+      "path": "SoloLeveling_RP/textures/entity/yoo_jinho.png",
+      "category": "entity-texture",
+      "width": 64,
+      "height": 64,
+      "bytes": 733,
+      "sub_1kb": true,
+      "status": "stub",
+      "pins": [],
+      "suggested_query": "solo leveling yoo jinho",
+      "notes": "No dedicated pin found in the 27 queries. Manual artist replacement required after a pin is verified."
+    },
+    {
+      "asset": "textures/ui/sl_hud_divider.png",
+      "path": "SoloLeveling_RP/textures/ui/sl_hud_divider.png",
+      "category": "ui-texture",
+      "width": 128,
+      "height": 4,
+      "bytes": 203,
+      "sub_1kb": true,
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_system_interface_blue",
+          "query": "solo leveling system interface blue",
+          "pin_number": 3,
+          "pin_id": "e1_AfqPShxE5fQ22yV_YFskhfWmxMHV1MV5ma_dPk1-D-bwQht0UjBl",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShxE5fQ22yV_YFskhfWmxMHV1MV5ma_dPk1-D-bwQht0UjBl/",
+          "title": "",
+          "description": "solo leveling system - Google Search",
+          "element_taken": "thin cyan/blue illuminated divider rule framed in dark panel"
+        },
+        {
+          "query_slug": "solo_leveling_system_interface_blue",
+          "query": "solo leveling system interface blue",
+          "pin_number": 8,
+          "pin_id": "e1_AfqPShwhjPdz031K2l9Wq39MvZGYVkDRLvcMN1wi8MLW6Mg4MlFJnA",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShwhjPdz031K2l9Wq39MvZGYVkDRLvcMN1wi8MLW6Mg4MlFJnA/",
+          "title": "soloevelingquet",
+          "description": "",
+          "element_taken": "double-line blue frame trim used for separators"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+    },
+    {
+      "asset": "textures/ui/sl_hud_panel.png",
+      "path": "SoloLeveling_RP/textures/ui/sl_hud_panel.png",
+      "category": "ui-texture",
+      "width": 128,
+      "height": 64,
+      "bytes": 757,
+      "sub_1kb": true,
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_system_interface_blue",
+          "query": "solo leveling system interface blue",
+          "pin_number": 1,
+          "pin_id": "e1_AfqPShwaFdNmqZgQ4OqZnf1bjHiVmpDbFU_VA_He82F9aZq_VutR",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShwaFdNmqZgQ4OqZnf1bjHiVmpDbFU_VA_He82F9aZq_VutR/",
+          "title": "Solo Leveling Daily Quest System Wallpaper",
+          "description": "Blue Neon Quest Info Panel | Anime Gaming Aesthetic 4K | Step into the world of Solo Leveling with this stunning Daily Quest System inspired wallpaper. Featuring a futuristic blue neon interface, g",
+          "element_taken": "blue neon HUD panel frame, corner brackets and header layout"
+        },
+        {
+          "query_slug": "solo_leveling_system_window_ui",
+          "query": "solo leveling system window ui",
+          "pin_number": 4,
+          "pin_id": "e1_AfqPShxE5fQ22yV_YFskhfWmxMHV1MV5ma_dPk1-D-bwQht0UjBl",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShxE5fQ22yV_YFskhfWmxMHV1MV5ma_dPk1-D-bwQht0UjBl/",
+          "title": "",
+          "description": "solo leveling system - Google Search",
+          "element_taken": "dark translucent panel interior with glowing blue border"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+    },
+    {
+      "asset": "textures/blocks/gate_barrier.png",
+      "path": "SoloLeveling_RP/textures/blocks/gate_barrier.png",
+      "category": "block-texture",
+      "width": 32,
+      "height": 32,
+      "bytes": 730,
+      "sub_1kb": true,
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_blue_gate_red_gate_portal",
+          "query": "solo leveling blue gate red gate portal",
+          "pin_number": 1,
+          "pin_id": "e1_AfqPShykjvsnyWkmJjcFGlK-b_a-yfAkcPm64EueT77Ch8mBB0My_Q",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShykjvsnyWkmJjcFGlK-b_a-yfAkcPm64EueT77Ch8mBB0My_Q/",
+          "title": "",
+          "description": "Pink gate 🎀🌚 #sololeveling #anime #animememe #viral",
+          "element_taken": "blue/red gate portal colour split and magic-circle ring motif"
+        },
+        {
+          "query_slug": "solo_leveling_red_gate",
+          "query": "solo leveling red gate",
+          "pin_number": 7,
+          "pin_id": "e1_AfqPShxmW3xtWs-s03WdwI9TQ25LdxresHsE-aiRThWVw9d3qnzrQw",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShxmW3xtWs-s03WdwI9TQ25LdxresHsE-aiRThWVw9d3qnzrQw/",
+          "title": "Sung Jinwoo Red Gate Portal 🔴 Solo Leveling S-Rank Gate Stare Wallpaper 4K",
+          "description": "Sung Jinwoo in black hoodie standing before giant red S-Rank gate portal with glowing red runes and cracked ground in destroyed city - red g",
+          "element_taken": "red portal ring glow and dark frame"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+    },
+    {
+      "asset": "fogs/sl_dungeon_fog.json",
+      "path": "SoloLeveling_RP/fogs/sl_dungeon_fog.json",
+      "category": "fog-definition",
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_red_gate",
+          "query": "solo leveling red gate",
+          "pin_number": 6,
+          "pin_id": "e1_AfqPShzPARyrHEGzrExwzKu6Yz5kN2gXLk4yupo_yA6GH8_o8tXaPg",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShzPARyrHEGzrExwzKu6Yz5kN2gXLk4yupo_yA6GH8_o8tXaPg/",
+          "title": "Solo Leveling: Red Gate Arc, Explained",
+          "description": "",
+          "element_taken": "red gate mist density and crimson fog gradient"
+        },
+        {
+          "query_slug": "solo_leveling_blue_gate_red_gate_portal",
+          "query": "solo leveling blue gate red gate portal",
+          "pin_number": 4,
+          "pin_id": "e1_AfqPShwY6SqrPJYt0u-CxPi_vikCecssCkJuaXustnSMcczpj3Kf",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShwY6SqrPJYt0u-CxPi_vikCecssCkJuaXustnSMcczpj3Kf/",
+          "title": "Red Portal",
+          "description": "Anime - Solo Leveling Ep. 1   #sololeveling #나혼자만레벨업 #俺だけレベルアップな件 #otaku",
+          "element_taken": "red portal corridor glow/fog tone"
+        },
+        {
+          "query_slug": "solo_leveling_demon_castle",
+          "query": "solo leveling demon castle",
+          "pin_number": 16,
+          "pin_id": "e1_AfqPShwNmCI1vpAINGOAVc40uNUW9rS8P4DvvdcBf7_6prRkqFWPfA",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShwNmCI1vpAINGOAVc40uNUW9rS8P4DvvdcBf7_6prRkqFWPfA/",
+          "title": "",
+          "description": "",
+          "element_taken": "candle-lit red/black dungeon hall glow for dark interior fog tint"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+    },
+    {
+      "asset": "fogs/sl_monarch_fog.json",
+      "path": "SoloLeveling_RP/fogs/sl_monarch_fog.json",
+      "category": "fog-definition",
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_monarch_arena",
+          "query": "solo leveling monarch arena",
+          "pin_number": 14,
+          "pin_id": "e1_AfqPShw1WsNiItyvnLFrmX0WWkgfZmE0btNNBrfFPEGnbEvZMEKxug",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShw1WsNiItyvnLFrmX0WWkgfZmE0btNNBrfFPEGnbEvZMEKxug/",
+          "title": "",
+          "description": "",
+          "element_taken": "violet-black monarch energy haze around arena"
+        },
+        {
+          "query_slug": "solo_leveling_arise_shadow_smoke",
+          "query": "solo leveling arise shadow smoke",
+          "pin_number": 15,
+          "pin_id": "e1_AfqPShwDret-KWaBspyumPu2W050WaomvQChRrK3YgW3JtHhJtIH",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShwDret-KWaBspyumPu2W050WaomvQChRrK3YgW3JtHhJtIH/",
+          "title": "",
+          "description": "",
+          "element_taken": "purple ARISE flame mist palette"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+    },
+    {
+      "asset": "particles/sl_arise_rise.particle.json",
+      "path": "SoloLeveling_RP/particles/sl_arise_rise.particle.json",
+      "category": "particle-definition",
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_arise_shadow_smoke",
+          "query": "solo leveling arise shadow smoke",
+          "pin_number": 2,
+          "pin_id": "e1_AfqPShzdj3_ly5cHDDpfhyKyxhKj656LOMXMUfzJwgJJPgQpzSWtcg",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShzdj3_ly5cHDDpfhyKyxhKj656LOMXMUfzJwgJJPgQpzSWtcg/",
+          "title": "Sung jin-woo",
+          "description": "Aura",
+          "element_taken": "upward purple/black shadow smoke wisps"
+        },
+        {
+          "query_slug": "solo_leveling_arise_shadow_smoke",
+          "query": "solo leveling arise shadow smoke",
+          "pin_number": 15,
+          "pin_id": "e1_AfqPShwDret-KWaBspyumPu2W050WaomvQChRrK3YgW3JtHhJtIH",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShwDret-KWaBspyumPu2W050WaomvQChRrK3YgW3JtHhJtIH/",
+          "title": "",
+          "description": "",
+          "element_taken": "violet flame flare at base of ARISE"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+    },
+    {
+      "asset": "particles/sl_boss_phase_burst.particle.json",
+      "path": "SoloLeveling_RP/particles/sl_boss_phase_burst.particle.json",
+      "category": "particle-definition",
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_orb_of_avarice",
+          "query": "solo leveling orb of avarice",
+          "pin_number": 2,
+          "pin_id": "e1_AfqPShyRZbFUcyUiq66WZSvadnxJta_RdHvWYwX82gIrL7DSx0aB",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShyRZbFUcyUiq66WZSvadnxJta_RdHvWYwX82gIrL7DSx0aB/",
+          "title": "",
+          "description": "",
+          "element_taken": "magenta/violet orb-burst core and radial glow"
+        },
+        {
+          "query_slug": "solo_leveling_shadow_soldier",
+          "query": "solo leveling shadow soldier",
+          "pin_number": 9,
+          "pin_id": "e1_AfqPShwpvoV-BeqE_DczvHVZ0a3t3t0Piy1RlHYIqiykJ4oF1ORt3g",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShwpvoV-BeqE_DczvHVZ0a3t3t0Piy1RlHYIqiykJ4oF1ORt3g/",
+          "title": "Shadows Army",
+          "description": "Anime - Solo Leveling Ep. 26   #sololeveling #나혼자만레벨업 #俺だけレベルアップな件 #otaku",
+          "element_taken": "blue-white spark particles shed during phase change"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+    },
+    {
+      "asset": "particles/sl_boss_telegraph.particle.json",
+      "path": "SoloLeveling_RP/particles/sl_boss_telegraph.particle.json",
+      "category": "particle-definition",
+      "status": "mapped",
+      "pins": [
+        {
+          "query_slug": "solo_leveling_red_gate",
+          "query": "solo leveling red gate",
+          "pin_number": 1,
+          "pin_id": "e1_AfqPShwgUH85H4ckLy0MGEnE9B2jiBtBAh1xlm9GOHDAVxr99dYH",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShwgUH85H4ckLy0MGEnE9B2jiBtBAh1xlm9GOHDAVxr99dYH/",
+          "title": "SOLO LEVELING SEASON 2: ARISE FROM THE SHADOW",
+          "description": "",
+          "element_taken": "red warning ring / portal outline for attack telegraph"
+        },
+        {
+          "query_slug": "solo_leveling_demon_king_daggers",
+          "query": "solo leveling demon king daggers",
+          "pin_number": 11,
+          "pin_id": "e1_AfqPShwAXvhvYGEaZjDznJLFZ5TgBEYfv1hGqL-MKLHqTn3psLoL",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShwAXvhvYGEaZjDznJLFZ5TgBEYfv1hGqL-MKLHqTn3psLoL/",
+          "title": "",
+          "description": "",
+          "element_taken": "purple lightning arcs and energy crackle colour"
+        }
+      ],
+      "suggested_query": null,
+      "notes": "Template/original geometry and palette only; no pin image copied into the repo."
+    }
+  ]
+}

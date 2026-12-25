@@ -7,25 +7,196 @@
       "is_summonable": true,
       "is_experimental": false
     },
+    "component_groups": {
+      "sl:phase_1": {
+        "minecraft:attack": {
+          "damage": 17
+        },
+        "minecraft:movement": {
+          "value": 0.28
+        },
+        "minecraft:boss": {
+          "should_darken_sky": true,
+          "hud_range": 48,
+          "name": "§bSillad"
+        }
+      },
+      "sl:phase_2": {
+        "minecraft:attack": {
+          "damage": 21
+        },
+        "minecraft:movement": {
+          "value": 0.36
+        },
+        "minecraft:boss": {
+          "should_darken_sky": false,
+          "hud_range": 24,
+          "name": "§dSillad §7(Awakened)"
+        }
+      },
+      "sl:cast_telegraph": {
+        "minecraft:attack": {
+          "damage": 0
+        },
+        "minecraft:movement": {
+          "value": 0.0
+        },
+        "minecraft:boss": {
+          "should_darken_sky": false,
+          "hud_range": 0,
+          "name": null
+        }
+      },
+      "sl:stagger": {
+        "minecraft:movement": {
+          "value": 0.0
+        },
+        "minecraft:attack": {
+          "damage": 0
+        }
+      }
+    },
     "components": {
-      "minecraft:type_family": { "family": ["mob", "monster", "sl_boss"] },
-      "minecraft:collision_box": { "width": 0.9, "height": 2.1 },
-      "minecraft:health": { "value": 600, "max": 600 },
-      "minecraft:attack": { "damage": 22 },
-      "minecraft:movement": { "value": 0.35 },
-      "minecraft:knockback_resistance": { "value": 0.7 },
-      "minecraft:boss": { "should_darken_sky": true, "hud_range": 48, "name": "§bFrost Monarch Sillad" },
+      "minecraft:type_family": {
+        "family": [
+          "mob",
+          "monster",
+          "sl_boss",
+          "sl_monarch"
+        ]
+      },
+      "minecraft:health": {
+        "value": 360,
+        "max": 360
+      },
+      "minecraft:collision_box": {
+        "width": 0.95,
+        "height": 2.6
+      },
       "minecraft:physics": {},
-      "minecraft:navigation.walk": { "can_path_over_water": true, "avoid_water": true },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:navigation.walk": {
+        "can_path_over_water": true,
+        "avoid_water": true
+      },
       "minecraft:movement.basic": {},
       "minecraft:jump.static": {},
-      "minecraft:behavior.melee_attack": { "priority": 1, "speed_multiplier": 1.3, "track_target": true },
+      "minecraft:attack": {
+        "damage": 17
+      },
+      "minecraft:movement": {
+        "value": 0.28
+      },
+      "minecraft:knockback_resistance": {
+        "value": 0.8
+      },
+      "minecraft:collision_sensor": {
+        "triggers": [
+          {
+            "on_damage": {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              },
+              "deals_damage": false
+            }
+          }
+        ]
+      },
+      "minecraft:behavior.melee_attack": {
+        "priority": 1,
+        "speed_multiplier": 1.25,
+        "track_target": true
+      },
       "minecraft:behavior.nearest_attackable_target": {
         "priority": 2,
-        "entity_types": [{ "filters": { "test": "is_family", "subject": "other", "value": "player" }, "max_dist": 32 }]
+        "entity_types": [
+          {
+            "filters": {
+              "test": "is_family",
+              "subject": "other",
+              "value": "player"
+            },
+            "max_dist": 32
+          }
+        ]
       },
-      "minecraft:behavior.look_at_player": { "priority": 6, "look_distance": 12 },
-      "minecraft:behavior.random_stroll": { "priority": 7, "speed_multiplier": 0.75 }
+      "minecraft:behavior.look_at_player": {
+        "priority": 6,
+        "look_distance": 12
+      },
+      "minecraft:behavior.random_stroll": {
+        "priority": 7,
+        "speed_multiplier": 0.7
+      },
+      "minecraft:boss": {
+        "should_darken_sky": true,
+        "hud_range": 48,
+        "name": "§bSillad"
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": [
+            "sl:phase_1"
+          ]
+        }
+      },
+      "sl:phase_transition": {
+        "remove": {
+          "component_groups": [
+            "sl:phase_1"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "sl:phase_2"
+          ]
+        }
+      },
+      "sl:cast_telegraph": {
+        "add": {
+          "component_groups": [
+            "sl:cast_telegraph"
+          ]
+        }
+      },
+      "sl:telegraph_end": {
+        "remove": {
+          "component_groups": [
+            "sl:cast_telegraph"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "sl:phase_1"
+          ]
+        }
+      },
+      "sl:stagger_start": {
+        "add": {
+          "component_groups": [
+            "sl:stagger"
+          ]
+        }
+      },
+      "sl:stagger_end": {
+        "remove": {
+          "component_groups": [
+            "sl:stagger"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "sl:phase_1"
+          ]
+        }
+      }
     }
   }
 }

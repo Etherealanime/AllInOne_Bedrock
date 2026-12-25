@@ -3,11 +3,35 @@
   "minecraft:client_entity": {
     "description": {
       "identifier": "sl:itarim_avatar",
-      "materials": { "default": "entity_alphatest" },
-      "textures": { "default": "textures/entity/itarim_avatar" },
-      "geometry": { "default": "geometry.sl.itarim_avatar" },
-      "render_controllers": ["controller.render.default"],
-      "spawn_egg": { "base_color": "#1E1838", "overlay_color": "#C060FF" }
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/itarim_avatar"
+      },
+      "geometry": {
+        "default": "geometry.sl.itarim_avatar_highpoly"
+      },
+      "animations": {
+        "boss_core": "controller.animation.sl.boss_core",
+        "idle_breathe": "animation.sl.boss.idle_breathe",
+        "heavy_telegraph": "animation.sl.boss.heavy_telegraph",
+        "lunge_telegraph": "animation.sl.boss.lunge_telegraph",
+        "stagger": "animation.sl.boss.stagger",
+        "six_arm_focus": "animation.sl.itarim.six_arm_focus"
+      },
+      "scripts": {
+        "animate": [
+          "boss_core"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#1E1838",
+        "overlay_color": "#C060FF"
+      }
     }
   }
 }
