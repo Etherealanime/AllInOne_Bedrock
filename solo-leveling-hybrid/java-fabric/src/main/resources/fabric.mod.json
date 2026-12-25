@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "solo_leveling_hybrid",
+  "version": "0.1.0",
+  "name": "Solo Leveling Hybrid (Java + Rust)",
+  "description": "Fabric 1.20.2 Java layer + Rust JNI core for Solo Leveling dungeon layouts, shadow math, XP tables and off-game validators. Standalone from the Bedrock packs.",
+  "authors": [
+    "Etherealanime"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.sololeveling.hybrid.SoloLevelingHybridMod"
+    ],
+    "client": [
+      "com.sololeveling.hybrid.client.SoloLevelingHybridClient"
+    ]
+  },
+  "mixins": [
+    "solo-leveling-hybrid.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.14.22",
+    "fabric-api": ">=0.91.6+1.20.2",
+    "minecraft": "~1.20.2",
+    "java": ">=17"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "block.sl.gate_barrier": "Dungeon Gate Barrier (Locked)",
+  "item.sl.broken_hunter_dagger": "Broken Hunter Dagger (Rank E)",
+  "item.sl.kasaka_fang": "Kasaka's Venom Fang (Rank C)",
+  "item.sl.knight_killer": "Knight Killer (Rank B)",
+  "item.sl.baruka_dagger": "Baruka's Dagger (Rank A)",
+  "item.sl.demon_king_daggers": "Demon King's Daggers (Rank S)",
+  "item.sl.demon_king_longsword": "Demon King's Longsword (Rank S)",
+  "item.sl.kamish_wrath": "Kamish's Wrath (Rank SS)",
+  "item.sl.igris_greatsword": "Igris' Greatsword (Rank S)",
+  "item.sl.orb_of_avarice": "Orb of Avarice (Rank A)",
+  "item.sl.instant_dungeon_key": "Instant Dungeon Key",
+  "item.sl.elixir_of_life": "Elixir of Life",
+  "item.sl.pov_toggle": "Dual-POV Switcher (Jinwoo / Suho)",
+  "item.sl.system_tablet": "System Console Tablet (Opens System Menu)",
+  "item.sl.training_mat": "Daily Training Mat (Tap to Train)",
+  "item.sl.sprint_tracker_ring": "Sprint Tracker Ring (1:10 Scale Toggle)",
+  "entity.sl.shadow_soldier": "Shadow Soldier",
+  "entity.sl.baran": "Demon King Baran"
+}

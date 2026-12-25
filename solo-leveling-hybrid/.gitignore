@@ -1,0 +1,11 @@
+# Rust build output (Cargo.lock is tracked)
+rust/target/
+
+# Java compile-check / Gradle build output
+java-fabric/build/
+java-fabric/.gradle/
+java-fabric/run/
+
+# Python caches
+**/__pycache__/
+*.pyc
