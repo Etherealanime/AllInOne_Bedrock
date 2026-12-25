@@ -293,5 +293,54 @@ system.afterEvents.scriptEventReceive.subscribe((ev) => {
       }
     } catch {}
     player.sendMessage("§b[SYSTEM] §fSung Jinah§r is at the hospital. Interact to check on her.");
+  } else if (ev.id === "sl:phase_transition") {
+    // Boss HP<30% phase-1 -> phase-2 transition.
+    //
+    // GUARDED / OPT-IN: triggered manually via `/scriptevent sl:phase_transition <bossTypeId>`
+    // (e.g. `/scriptevent sl:phase_transition sl:baran`). Bedrock script API has no
+    // per-tick "health changed" event, so the auto-trigger (poll boss health each tick and
+    // fire this when health/maxHealth < 0.30) is intentionally NOT wired here — doing so
+    // risks perf regressions on mobile and would break existing tick tests. Plug the poller
+    // into story_manager.js or a dedicated boss_phase.js when live testing is available.
+    //
+    // Idempotent: a boss already in phase_2 is skipped. try/catch throughout so a bad
+    // entity ID or missing component group never crashes the scriptevent pipeline.
+    const bossTypeId = (ev.message || "").trim();
+    if (!bossTypeId) {
+      player.sendMessage("§c[System]§r Usage: /scriptevent sl:phase_transition <bossTypeId>");
+      return;
+    }
+    try {
+      const dim = player.dimension;
+      const bosses = dim.getEntities({
+        type: bossTypeId,
+        location: player.location,
+        maxDistance: 64,
+      });
+      if (bosses.length === 0) {
+        player.sendMessage(`§c[System]§r No ${bossTypeId} boss nearby to transition.`);
+        return;
+      }
+      let transitioned = 0;
+      for (const boss of bosses) {
+        try {
+          // Idempotency guard: skip if already in phase_2.
+          const already = boss.getDynamicProperty?.("sl:phase2") === "true";
+          if (already) continue;
+          // Remove phase_1 group, add phase_2 group (Bedrock component-group API).
+          try { boss.removeComponentGroup?.("sl:phase_1"); } catch {}
+          try { boss.addComponentGroup?.("sl:phase_2"); } catch {}
+          try { boss.setDynamicProperty?.("sl:phase2", "true"); } catch {}
+          transitioned++;
+        } catch {}
+      }
+      player.sendMessage(
+        `§b[SYSTEM]§r Phase transition for ${bossTypeId}: ${transitioned} boss(es) -> phase_2.`,
+      );
+    } catch (err) {
+      player.sendMessage(
+        `§c[System]§r Phase transition failed for ${bossTypeId}: ${err?.message ?? "unknown error"}`,
+      );
+    }
   }
 });

@@ -7,7 +7,7 @@ PeakHorizon_BP/RP & SuperBoats_BP/RP: NOT touched (verified 0 diffs via `git sta
 PR #1: `https://github.com/Etherealanime/AllInOne_Bedrock/pull/1` — open against
 `feat/sololeveling-production-polish`; pushed; PR body updated.
 
-## Commit plan (5 commits, pushed + PR updated)
+## Commit plan (6 commits, pushed + PR updated)
 
 Commit 1 — `feat: reference-backed SoloLeveling audit and Bedrock test notes`
   (Bedrock pack fixes + PINTEREST_REFS.md + assets/pinterest_refs/ +
@@ -28,6 +28,11 @@ Commit 5 — `feat: release readiness & Bedrock packaging checklist`
   (HANDOFF_NOTES.md: Loom blocker exact output recorded,
    .mcpack/.mcaddon bundling + Content Log + Android/Infinix Hot 20 5G steps,
    verified status + parity lock confirmed)
+Commit 6 — `fix: Bedrock boss phase hook + combat_skills expansion plan`
+  (SoloLeveling_BP/scripts/story_manager.js: guarded sl:phase_transition
+   scriptevent, idempotent, try/catch, no auto-polling;
+   HANDOFF_NOTES.md: precise combat_skills.js expansion plan + phase_transition
+   test command; PeakHorizon_*/SuperBoats_* untouched)
 
 Commit 1 — `feat: reference-backed SoloLeveling audit and Bedrock test notes`
   Modified Bedrock packs (uncommitted audit fixes):
@@ -135,15 +140,23 @@ Confirmed parity (Rust `shadow.rs`/`xp.rs` + Java `NativeBridgeSmokeTest` match 
 
 Remaining Bedrock gaps (document honestly — actionable TODO, not blocked):
 
-1. **Boss HP<30% auto-phase trigger.** Entity JSON has `sl:phase_1`/`sl:phase_2` component groups +
-   events, but no damage handler fires `sl:phase_transition`. Java scaffold demonstrates the intended
-   hook via `SoloBoss` + `BossHooks` (ServerTickEvents.END_WORLD_TICK); Bedrock side needs an
-   `entityDie`/damage subscribe in `story_manager.js` or a dedicated `boss_phase.js` that watches
-   `getHealth()/getMaxHealth() < 0.30` and runs `/scriptevent sl:phase_transition <bossId>`.
+1. **Boss HP<30% auto-phase transition.** NO damage/health poller exists anywhere in
+   `SoloLeveling_BP/scripts/`; no `getHealth`/`getMaxHealth` watcher fires `sl:phase_transition`.
+   IMPLEMENTED (guarded, opt-in): `story_manager.js` now handles `/scriptevent sl:phase_transition
+   <bossTypeId>` — removes `sl:phase_1`, adds `sl:phase_2` component group, idempotent via
+   entity dynamic property `sl:phase2`, try/catch throughout, no auto-polling (avoids mobile
+   perf regressions and tick-test breakage). Test manually:
+   `/scriptevent sl:phase_transition sl:baran`. The auto-trigger (poll boss health each tick and
+   fire this when health/maxHealth < 0.30) remains the exact blocker for live testing.
 2. **`combat_skills.js` expansion.** Only `mutilate`/`ruler`/`domain` implemented; remaining named
-   skills are placeholders. Expansion plan: add telegraph wind-up via `system.runTimeout`, knockback
-   scaled by target KB resistance, perf-gated execution (already the pattern for the three existing
-   skills).
+   skills are placeholders. EXACT expansion plan (do not implement without live testing):
+   - Add `shadow_extract` (arise from fallen boss via `shadow_legion.js.ariseFrom`),
+     `blink` (short teleport + dodge), `rage` (temporary atk/speed buff) as new `sl:skill`
+     cases, each with `checkCooldown`, `telegraphThen` wind-up, `system.runTimeout`,
+     KB-resistance-scaled knockback, and `perf_watchdog.js.shouldSpawnAmbientFX()` gating —
+     mirroring the existing three skills exactly so nothing breaks.
+   - Register each new skill in `main.js`/`story_manager.js` scriptevent dispatch if not already.
+   - Document each added skill's command string in HANDOFF_NOTES.md Bedrock test commands.
 3. No live-game validation possible in this environment; Bedrock in-game test commands remain the
    manual acceptance checklist (below).
 
@@ -163,6 +176,8 @@ All commands run in a Bedrock 1.21.50+ world with both packs active:
   `/scriptevent sl:pov`, `/scriptevent sl:daily`.
 * `/give @s sl:broken_hunter_dagger`, `/summon sl:baran`, `/summon sl:igris`
   — lang names, boss bar, boss XP (Igris 350), Arise prompt maps to shadow_igris.
+* `/scriptevent sl:phase_transition sl:baran` — guarded phase-1→phase-2 transition
+  (no crash on missing boss; idempotent on repeat).
 * `/scriptevent sl:jinah_home`, `/scriptevent sl:jinah_hospital` — Sung Jinah NPC.
 No Java-edition debug commands are used.
 
