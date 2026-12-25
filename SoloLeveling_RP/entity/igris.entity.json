@@ -1,0 +1,13 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sl:igris",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/igris" },
+      "geometry": { "default": "geometry.sl.igris" },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#181420", "overlay_color": "#92141E" }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sl:cerberus",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/cerberus" },
+      "geometry": { "default": "geometry.sl.kasaka" },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#2B1410", "overlay_color": "#FF8820" }
+    }
+  }
+}

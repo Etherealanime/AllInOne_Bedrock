@@ -1,0 +1,127 @@
+{
+  "format_version": "1.20.20",
+  "sound_definitions": {
+    "sl.ui.system_blip": {
+      "category": "ui",
+      "sounds": [{ "name": "sounds/sl/ui/system_blip", "volume": 0.7 }]
+    },
+    "sl.ui.npc_voice": {
+      "category": "neutral",
+      "sounds": [{ "name": "sounds/sl/ui/npc_voice", "volume": 0.75 }]
+    },
+    "sl.sfx.system_chime": {
+      "category": "ui",
+      "sounds": [{ "name": "sounds/sl/sfx/system_chime", "volume": 0.9 }]
+    },
+    "sl.sfx.level_up": {
+      "category": "ui",
+      "sounds": [{ "name": "sounds/sl/sfx/level_up", "volume": 1.0 }]
+    },
+    "sl.sfx.alarm_soft": {
+      "category": "ui",
+      "sounds": [{ "name": "sounds/sl/sfx/alarm_soft", "volume": 0.85 }]
+    },
+    "sl.sfx.chime_warm": {
+      "category": "ui",
+      "sounds": [{ "name": "sounds/sl/sfx/chime_warm", "volume": 0.85 }]
+    },
+    "sl.sfx.gate_hum": {
+      "category": "ambient",
+      "sounds": [{ "name": "sounds/sl/sfx/gate_hum", "volume": 0.65, "stream": false }]
+    },
+    "sl.sfx.stone_door": {
+      "category": "block",
+      "sounds": [{ "name": "sounds/sl/sfx/stone_door", "volume": 0.9 }]
+    },
+    "sl.sfx.statue_groan": {
+      "category": "hostile",
+      "sounds": [{ "name": "sounds/sl/sfx/statue_groan", "volume": 1.0 }]
+    },
+    "sl.sfx.laser_charge": {
+      "category": "hostile",
+      "sounds": [{ "name": "sounds/sl/sfx/laser_charge", "volume": 0.9 }]
+    },
+    "sl.sfx.heartbeat": {
+      "category": "player",
+      "sounds": [{ "name": "sounds/sl/sfx/heartbeat", "volume": 0.95 }]
+    },
+    "sl.sfx.monster_roar": {
+      "category": "hostile",
+      "sounds": [{ "name": "sounds/sl/sfx/monster_roar", "volume": 1.0 }]
+    },
+    "sl.sfx.dragon_roar": {
+      "category": "hostile",
+      "sounds": [{ "name": "sounds/sl/sfx/dragon_roar", "volume": 1.0 }]
+    },
+    "sl.sfx.sword_draw": {
+      "category": "player",
+      "sounds": [{ "name": "sounds/sl/sfx/sword_draw", "volume": 0.85 }]
+    },
+    "sl.sfx.sword_slash": {
+      "category": "player",
+      "sounds": [{ "name": "sounds/sl/sfx/sword_slash", "volume": 0.9 }]
+    },
+    "sl.sfx.shadow_whisper": {
+      "category": "ambient",
+      "sounds": [{ "name": "sounds/sl/sfx/shadow_whisper", "volume": 0.8 }]
+    },
+    "sl.sfx.shadow_summon": {
+      "category": "player",
+      "sounds": [{ "name": "sounds/sl/sfx/shadow_summon", "volume": 0.95 }]
+    },
+    "sl.sfx.shadow_exchange": {
+      "category": "player",
+      "sounds": [{ "name": "sounds/sl/sfx/shadow_exchange", "volume": 0.9 }]
+    },
+    "sl.sfx.wind_howl": {
+      "category": "weather",
+      "sounds": [{ "name": "sounds/sl/sfx/wind_howl", "volume": 0.7 }]
+    },
+    "sl.sfx.thunder": {
+      "category": "weather",
+      "sounds": [{ "name": "sounds/sl/sfx/thunder", "volume": 0.95 }]
+    },
+    "sl.sfx.pov_shift": {
+      "category": "ui",
+      "sounds": [{ "name": "sounds/sl/sfx/pov_shift", "volume": 0.9 }]
+    },
+    "sl.sfx.echo_fade": {
+      "category": "ui",
+      "sounds": [{ "name": "sounds/sl/sfx/echo_fade", "volume": 0.85 }]
+    },
+    "sl.sfx.end_portal_open": {
+      "category": "ambient",
+      "sounds": [{ "name": "sounds/sl/sfx/end_portal_open", "volume": 1.0 }]
+    },
+    "sl.sfx.explosion_soft": {
+      "category": "hostile",
+      "sounds": [{ "name": "sounds/sl/sfx/explosion_soft", "volume": 0.9 }]
+    },
+    "sl.voice.arise": {
+      "category": "player",
+      "sounds": [{ "name": "sounds/sl/voice/arise", "volume": 1.0 }]
+    },
+    "solo.arise.command": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/solo/arise_command",
+          "volume": 1.0,
+          "pitch": 0.95,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "solo.ui.system_chime": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/solo/system_chime",
+          "volume": 0.85,
+          "pitch": 1.0,
+          "load_on_low_memory": true
+        }
+      ]
+    }
+  }
+}

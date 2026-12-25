@@ -1,0 +1,11 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "superboats:legion_gold" },
+    "tags": ["crafting_table"],
+    "unlock": [{ "item": "minecraft:gold_ingot" }],
+    "pattern": [ "GGG", "GLG", "GGG" ],
+    "key": {"G":{"item":"minecraft:gold_ingot"},"L":{"item":"superboats:legion_iron_spawn_egg"}},
+    "result": { "item": "superboats:legion_gold_spawn_egg", "count": 1 }
+  }
+}

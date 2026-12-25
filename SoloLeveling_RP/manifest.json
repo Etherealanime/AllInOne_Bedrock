@@ -1,0 +1,22 @@
+﻿{
+  "format_version": 2,
+  "header": {
+    "name": "§9Solo Leveling: §bSystem Awakened §7(RP)",
+    "description": "Solo Leveling 72-Scene Story Add-on — Resource Pack (Stable 1.21.50+).",
+    "uuid": "6fd761ac-6821-4c57-a661-80cb162c8f6a",
+    "version": [1, 2, 1],
+    "min_engine_version": [1, 21, 50]
+  },
+  "modules": [
+    {
+      "description": "Resource Pack Models, Textures, UI & Audio",
+      "type": "resources",
+      "uuid": "3c5b64a4-4f45-4cb9-938d-d6a67891af05",
+      "version": [1, 2, 1]
+    }
+  ],
+  "metadata": {
+    "authors": ["SoloLeveling_Bedrock"],
+    "product_type": "addon"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "superboats:netherite_nv_cap" },
+    "tags": ["crafting_table"],
+    "unlock": [{ "item": "superboats:gold_nv_cap" }],
+    "pattern": [ " N ", "NCN", " N " ],
+    "key": {"N":{"item":"minecraft:netherite_ingot"},"C":{"item":"superboats:gold_nv_cap"}},
+    "result": { "item": "superboats:netherite_nv_cap", "count": 1 }
+  }
+}

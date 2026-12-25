@@ -1,0 +1,11 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "superboats:monster_truck" },
+    "tags": ["crafting_table"],
+    "unlock": [{ "item": "minecraft:iron_ingot" }],
+    "pattern": [ "IGI", "INI", "C C" ],
+    "key": {"I":{"item":"minecraft:iron_block"},"G":{"item":"minecraft:glass"},"N":{"item":"minecraft:orange_dye"},"C":{"item":"minecraft:coal_block"}},
+    "result": { "item": "superboats:monster_truck_spawn_egg", "count": 1 }
+  }
+}

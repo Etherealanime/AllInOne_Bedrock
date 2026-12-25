@@ -1,0 +1,44 @@
+﻿{
+  "format_version": 2,
+  "header": {
+    "name": "§9Solo Leveling: §bSystem Awakened §7(BP)",
+    "description": "Solo Leveling 72-Scene Story Add-on — Behavior Pack (Stable 1.21.50+, future-proof Script API).",
+    "uuid": "ea9db2f4-0664-4e1f-acc4-f33700d85b6e",
+    "version": [1, 2, 1],
+    "min_engine_version": [1, 21, 50]
+  },
+  "modules": [
+    {
+      "description": "Behavior Pack Data Module",
+      "type": "data",
+      "uuid": "7339e805-fb8e-4daa-9b53-81b18cb91d03",
+      "version": [1, 2, 1]
+    },
+    {
+      "description": "Solo Leveling Story Engine, Dual-POV & Weapon Scripts",
+      "type": "script",
+      "language": "javascript",
+      "uuid": "5c448a59-c9dd-43a4-b99f-3056af0b46d4",
+      "entry": "scripts/main.js",
+      "version": [1, 2, 1]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "6fd761ac-6821-4c57-a661-80cb162c8f6a",
+      "version": [1, 2, 1]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "1.13.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "1.3.0"
+    }
+  ],
+  "metadata": {
+    "authors": ["SoloLeveling_Bedrock"],
+    "product_type": "addon"
+  }
+}

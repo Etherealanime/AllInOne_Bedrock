@@ -1,0 +1,13 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sl:sillad",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/sillad" },
+      "geometry": { "default": "geometry.sl.architect" },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#1E3852", "overlay_color": "#D8F8FF" }
+    }
+  }
+}

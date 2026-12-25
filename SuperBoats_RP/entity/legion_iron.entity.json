@@ -1,0 +1,13 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "superboats:legion_iron",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/legion_iron" },
+      "geometry": { "default": "geometry.superboats.iron_legion" },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#B8C0CC", "overlay_color": "#70E6FF" }
+    }
+  }
+}

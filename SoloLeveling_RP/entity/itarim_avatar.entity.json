@@ -1,0 +1,13 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sl:itarim_avatar",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/itarim_avatar" },
+      "geometry": { "default": "geometry.sl.itarim_avatar" },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#1E1838", "overlay_color": "#C060FF" }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+    "resource_pack_name":  "super_boats",
+    "texture_name":  "atlas.items",
+    "texture_data":  {
+                         "superboats_paddle":  {
+                                                   "textures":  "textures/items/paddle"
+                                               },
+                         "superboats_copper_jetpack":  {
+                                                           "textures":  "textures/items/copper_jetpack"
+                                                       },
+                         "superboats_iron_jetpack":  {
+                                                         "textures":  "textures/items/iron_jetpack"
+                                                     },
+                         "superboats_gold_jetpack":  {
+                                                         "textures":  "textures/items/gold_jetpack"
+                                                     },
+                         "superboats_netherite_jetpack":  {
+                                                              "textures":  "textures/items/netherite_jetpack"
+                                                          },
+                         "superboats_night_vision_goggles":  {
+                                                                 "textures":  "textures/items/night_vision_goggles"
+                                                             },
+                         "superboats_copper_nv_cap":  {
+                                                          "textures":  "textures/items/copper_nv_cap"
+                                                      },
+                         "superboats_iron_nv_cap":  {
+                                                        "textures":  "textures/items/iron_nv_cap"
+                                                    },
+                         "superboats_gold_nv_cap":  {
+                                                        "textures":  "textures/items/gold_nv_cap"
+                                                    },
+                         "superboats_netherite_nv_cap":  {
+                                                             "textures":  "textures/items/netherite_nv_cap"
+                                                         },
+                         "superboats_ironman_leggings":  {
+                                                             "textures":  "textures/items/ironman_leggings"
+                                                         },
+                         "superboats_ironman_boots":  {
+                                                          "textures":  "textures/items/ironman_boots"
+                                                      },
+                         "superboats_star_jetpack":  {
+                                                         "textures":  "textures/items/star_jetpack"
+                                                     }
+                     }
+}

@@ -1,0 +1,11 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "superboats:gold_nv_cap" },
+    "tags": ["crafting_table"],
+    "unlock": [{ "item": "superboats:iron_nv_cap" }],
+    "pattern": [ "GGG", "GCG", "GGG" ],
+    "key": {"G":{"item":"minecraft:gold_ingot"},"C":{"item":"superboats:iron_nv_cap"}},
+    "result": { "item": "superboats:gold_nv_cap", "count": 1 }
+  }
+}

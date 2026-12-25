@@ -1,0 +1,45 @@
+{
+    "resource_pack_name":  "solo_leveling",
+    "texture_name":  "atlas.items",
+    "texture_data":  {
+                         "sl_demon_king_daggers":  {
+                                                       "textures":  "textures/items/demon_king_daggers"
+                                                   },
+                         "sl_baruka_dagger":  {
+                                                  "textures":  "textures/items/baruka_dagger"
+                                              },
+                         "sl_sprint_tracker_ring":  {
+                                                        "textures":  "textures/items/sprint_tracker_ring"
+                                                    },
+                         "sl_orb_of_avarice":  {
+                                                   "textures":  "textures/items/orb_of_avarice"
+                                               },
+                         "sl_system_tablet":  {
+                                                  "textures":  "textures/items/system_tablet"
+                                              },
+                         "sl_pov_toggle":  {
+                                               "textures":  "textures/items/pov_toggle"
+                                           },
+                         "sl_training_mat":  {
+                                                 "textures":  "textures/items/training_mat"
+                                             },
+                         "sl_igris_greatsword":  {
+                                                     "textures":  "textures/items/igris_greatsword"
+                                                 },
+                         "sl_broken_hunter_dagger":  {
+                                                         "textures":  "textures/items/broken_hunter_dagger"
+                                                     },
+                         "sl_kasaka_fang":  {
+                                                "textures":  "textures/items/kasaka_fang"
+                                            },
+                         "sl_knight_killer":  {
+                                                  "textures":  "textures/items/knight_killer"
+                                              },
+                         "sl_demon_king_longsword":  {
+                                                         "textures":  "textures/items/demon_king_longsword"
+                                                     },
+                         "sl_kamish_wrath":  {
+                                                 "textures":  "textures/items/kamish_wrath"
+                                             }
+                     }
+}

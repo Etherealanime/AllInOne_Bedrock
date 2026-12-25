@@ -1,0 +1,13 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sl:goto_ryuji",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/goto_ryuji" },
+      "geometry": { "default": "geometry.sl.shadow_soldier_lowpoly" },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#1C1C24", "overlay_color": "#FF4050" }
+    }
+  }
+}

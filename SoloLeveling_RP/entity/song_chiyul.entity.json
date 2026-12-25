@@ -1,0 +1,13 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sl:song_chiyul",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/song_chiyul" },
+      "geometry": { "default": "geometry.sl.shadow_soldier_lowpoly" },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#4A443E", "overlay_color": "#8E867E" }
+    }
+  }
+}

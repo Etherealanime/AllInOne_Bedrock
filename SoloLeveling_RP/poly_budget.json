@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "target_hardware": "Android 4GB RAM / Dimensity 810 class",
+  "high_poly": {
+    "main_character": [
+      {
+        "id": "sl:jinwoo",
+        "forms": [
+          "e_rank_weakest",
+          "system_awakened",
+          "monarch_form",
+          "shadow_monarch_full"
+        ],
+        "texture_res": "128x128",
+        "features": [
+          "layered_shoulder_pauldrons",
+          "hooded_cloak_mantle",
+          "ragged_trench_coat_tails",
+          "strapped_leather_boots_and_belt",
+          "glowing_purple_blue_armor_cracks",
+          "dual_dagger_hand_locators"
+        ]
+      }
+    ],
+    "companions_max_2": [
+      {
+        "id": "sl:beru",
+        "role": "Companion #1 (Ant King / Shadow Evolution)",
+        "texture_res": "128x128",
+        "features": ["chitin_carapace", "razor_mandibles", "twin_translucent_wings", "emissive_violet_eyes"]
+      },
+      {
+        "id": "sl:igris",
+        "role": "Companion #2 (Blood-Red Commander / Shadow Guardian)",
+        "texture_res": "128x128",
+        "features": ["layered_crimson_plate", "tall_helmet_plume", "tattered_cape", "emissive_visor_slit"]
+      }
+    ],
+    "weapons_all": [
+      "sl:broken_hunter_dagger",
+      "sl:kasaka_fang",
+      "sl:knight_killer",
+      "sl:baruka_dagger",
+      "sl:demon_king_daggers",
+      "sl:demon_king_longsword",
+      "sl:kamish_wrath",
+      "sl:igris_greatsword",
+      "sl:orb_of_avarice"
+    ],
+    "selected_opponents": [
+      { "id": "sl:statue_of_god", "texture_res": "128x128", "reason": "Iconic Double Dungeon centerpiece" },
+      { "id": "sl:kasaka", "texture_res": "128x128", "reason": "Coiled segmented serpent boss" },
+      { "id": "sl:architect", "texture_res": "128x128", "reason": "Multi-winged Cartenon boss" },
+      { "id": "sl:itarim_avatar", "texture_res": "128x128", "reason": "Six-armed cosmic giant (Scene 67)" },
+      { "id": "sl:antares_ender_dragon", "texture_res": "128x128", "reason": "Monarch of Destruction dragon boss" }
+    ]
+  },
+  "low_poly": {
+    "texture_res": "32x32 to 64x64 (shared atlas where possible)",
+    "entities": [
+      "sl:suho",
+      "sl:shadow_soldier",
+      "sl:song_chi_yul",
+      "sl:lee_joohee",
+      "sl:yoo_jinho",
+      "sl:woo_jinchul",
+      "sl:cha_hae_in",
+      "sl:kang_taeshik",
+      "sl:hwang_dongsoo",
+      "sl:esil_radiru",
+      "sl:thomas_andre",
+      "sl:jinah",
+      "sl:baruka",
+      "sl:tusk",
+      "sl:jeju_worker_ant",
+      "sl:desert_centipede",
+      "sl:apostle_minion",
+      "sl:ruler_crowd"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sl:beru",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/beru" },
+      "geometry": { "default": "geometry.sl.beru" },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#141022", "overlay_color": "#2C1844" }
+    }
+  }
+}

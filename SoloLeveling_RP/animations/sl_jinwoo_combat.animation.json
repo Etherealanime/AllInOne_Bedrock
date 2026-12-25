@@ -1,0 +1,73 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.sl.jinwoo.coat_sway": {
+      "loop": true,
+      "animation_length": 2.0,
+      "bones": {
+        "coat_tail_back": {
+          "rotation": {
+            "0.0": [10, 0, 0],
+            "1.0": [18, 0, 0],
+            "2.0": [10, 0, 0]
+          }
+        },
+        "coat_tail_left": {
+          "rotation": {
+            "0.0": [0, 0, -8],
+            "1.0": [0, 0, -14],
+            "2.0": [0, 0, -8]
+          }
+        },
+        "coat_tail_right": {
+          "rotation": {
+            "0.0": [0, 0, 8],
+            "1.0": [0, 0, 14],
+            "2.0": [0, 0, 8]
+          }
+        }
+      }
+    },
+    "animation.sl.jinwoo.dual_slash": {
+      "loop": false,
+      "animation_length": 0.45,
+      "bones": {
+        "rightArm": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.18": [-95, -24, 15],
+            "0.45": [0, 0, 0]
+          }
+        },
+        "leftArm": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.22": [-95, 24, -15],
+            "0.45": [0, 0, 0]
+          }
+        }
+      }
+    },
+    "animation.sl.jinwoo.arise_cast": {
+      "loop": false,
+      "animation_length": 1.2,
+      "bones": {
+        "rightArm": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.4": [-120, -10, 8],
+            "0.9": [-120, -10, 8],
+            "1.2": [0, 0, 0]
+          }
+        },
+        "head": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.4": [-8, 0, 0],
+            "1.2": [0, 0, 0]
+          }
+        }
+      }
+    }
+  }
+}

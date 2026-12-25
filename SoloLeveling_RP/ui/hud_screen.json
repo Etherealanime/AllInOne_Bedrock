@@ -1,0 +1,85 @@
+{
+  "namespace": "hud",
+
+  "sl_system_panel": {
+    "type": "image",
+    "texture": "textures/ui/Black",
+    "alpha": 0.62,
+    "anchor_from": "top_right",
+    "anchor_to": "top_right",
+    "offset": [-8, 34],
+    "size": [146, 52],
+    "layer": 12,
+    "controls": [
+      {
+        "sl_header_bar": {
+          "type": "label",
+          "text": "§b§l[SYSTEM] §r§7Status",
+          "font_scale_factor": 0.72,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [6, 5],
+          "color": [0.38, 0.85, 1.0],
+          "shadow": true
+        }
+      },
+      {
+        "sl_pov_badge": {
+          "type": "label",
+          "text": "§9POV: §bAUTO",
+          "font_scale_factor": 0.65,
+          "anchor_from": "top_right",
+          "anchor_to": "top_right",
+          "offset": [-6, 6],
+          "color": [0.9, 0.9, 1.0],
+          "shadow": true
+        }
+      },
+      {
+        "sl_divider": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "alpha": 0.35,
+          "size": ["100% - 12px", 1],
+          "anchor_from": "top_middle",
+          "anchor_to": "top_middle",
+          "offset": [0, 17]
+        }
+      },
+      {
+        "sl_dialogue_line": {
+          "type": "label",
+          "text": "#text",
+          "font_scale_factor": 0.68,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [6, 22],
+          "size": ["100% - 12px", 24],
+          "color": [1.0, 1.0, 1.0],
+          "shadow": true,
+          "bindings": [
+            {
+              "binding_name": "#hud_actionbar_text_string",
+              "binding_name_override": "#text",
+              "binding_type": "global"
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "root_panel": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_back",
+        "value": [
+          {
+            "sl_system_panel_inst@hud.sl_system_panel": {}
+          }
+        ]
+      }
+    ]
+  }
+}

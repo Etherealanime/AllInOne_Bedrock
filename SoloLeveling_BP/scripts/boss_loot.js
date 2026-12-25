@@ -1,0 +1,35 @@
+import { world } from "@minecraft/server";
+
+// Automated Boss Loot Drops for Solo Leveling bosses
+// Gives canon weapons & XP rewards directly when a boss is defeated.
+
+const BOSS_REWARDS = {
+    "sl:statue_of_god": { item: "sl:system_tablet", name: "System Tablet", xp: 150 },
+    "sl:kasaka": { item: "sl:kasaka_fang", name: "Kasaka's Venom Fang", xp: 200 },
+    "sl:igris": { item: "sl:knight_killer", name: "Knight Killer", xp: 350 },
+    "sl:baruka": { item: "sl:baruka_dagger", name: "Baruka's Dagger", xp: 400 },
+    "sl:baran": { item: "sl:demon_king_daggers", name: "Demon King's Daggers", xp: 500 },
+    "sl:beru": { item: "sl:kamish_wrath", name: "Kamish's Wrath", xp: 600 },
+    "sl:antares_ender_dragon": { item: "sl:kamish_wrath", name: "Kamish's Wrath", xp: 1000 },
+    "sl:cerberus": { item: "sl:knight_killer", name: "Knight Killer", xp: 250 },
+    "sl:rakan": { item: "sl:demon_king_daggers", name: "Demon King's Daggers", xp: 450 },
+    "sl:sillad": { item: "sl:baruka_dagger", name: "Baruka's Dagger", xp: 450 },
+    "sl:goto_ryuji": { item: "sl:sprint_tracker_ring", name: "Sprint Tracker Ring", xp: 350 },
+};
+
+world.afterEvents.entityDie.subscribe((ev) => {
+    const dead = ev.deadEntity;
+    if (!dead) return;
+    const reward = BOSS_REWARDS[dead.typeId];
+    if (!reward) return;
+
+    const killer = ev.damageSource?.damagingEntity;
+    if (!killer || killer.typeId !== "minecraft:player") return;
+
+    try {
+        killer.runCommandAsync?.(`give @s ${reward.item} 1`);
+        const curXp = Number(killer.getDynamicProperty("sl:playerXp") ?? 0);
+        killer.setDynamicProperty("sl:playerXp", curXp + reward.xp);
+        killer.sendMessage(`§b[System]§r Boss Defeated! Reward: §e${reward.name}§r + §a${reward.xp} XP§r.`);
+    } catch {}
+});

@@ -1,0 +1,13 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sl:kasaka",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/kasaka" },
+      "geometry": { "default": "geometry.sl.kasaka" },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#1C4E68", "overlay_color": "#38E092" }
+    }
+  }
+}

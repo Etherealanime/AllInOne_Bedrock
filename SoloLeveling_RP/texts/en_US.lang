@@ -1,0 +1,35 @@
+## Solo Leveling: System Awakened (en_US.lang)
+pack.name=Solo Leveling: System Awakened
+pack.description=72-Scene Story Add-on (Hybrid High-Poly) for Minecraft Bedrock Beta 27.0.22
+
+## Items & Switchable Weapons
+item.sl:broken_hunter_dagger=Broken Hunter Dagger (Rank E)
+item.sl:kasaka_fang=Kasaka's Venom Fang (Rank C)
+item.sl:knight_killer=Knight Killer (Rank B)
+item.sl:baruka_dagger=Baruka's Dagger (Rank A)
+item.sl:demon_king_daggers=Demon King's Daggers (Rank S)
+item.sl:demon_king_longsword=Demon King's Longsword (Rank S)
+item.sl:kamish_wrath=Kamish's Wrath (Rank SS)
+item.sl:igris_greatsword=Igris' Greatsword (Rank S)
+item.sl:orb_of_avarice=Orb of Avarice (Rank A)
+item.sl:instant_dungeon_key=Instant Dungeon Key
+item.sl:elixir_of_life=Elixir of Life
+item.sl:pov_toggle=Dual-POV Switcher (Jinwoo / Suho)
+item.sl:system_tablet=System Console Tablet
+item.sl:training_mat=Daily Training Mat (Tap to Train)
+item.sl:sprint_tracker_ring=Sprint Tracker Ring (1:10 Scale Toggle)
+tile.sl:gate_barrier.name=Dungeon Gate Barrier (Locked)
+
+## Key Entities & Bosses
+entity.sl:jinwoo.name=Sung Jinwoo
+entity.sl:suho.name=Sung Suho
+entity.sl:igris.name=Blood-Red Commander Igris
+entity.sl:beru.name=Ant King Beru
+entity.sl:kasaka.name=Blue Venom-Fanged Kasaka
+entity.sl:baruka.name=Baruka
+entity.sl:tusk.name=Tusk (Kargalgan)
+entity.sl:architect.name=Architect Kandiaru
+entity.sl:statue_of_god.name=Statue of God
+entity.sl:itarim_avatar.name=Itarim Avatar
+entity.sl:antares_ender_dragon.name=Antares: Monarch of Destruction
+entity.sl:shadow_soldier.name=Shadow Soldier

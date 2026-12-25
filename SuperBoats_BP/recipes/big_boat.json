@@ -1,0 +1,17 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "superboats:big_boat" },
+    "tags": ["crafting_table"],
+    "unlock": [{ "item": "minecraft:oak_boat" }],
+    "pattern": [
+      "BBB",
+      "BBB",
+      "BBB"
+    ],
+    "key": {
+      "B": { "item": "minecraft:boat" }
+    },
+    "result": { "item": "superboats:big_boat_spawn_egg", "count": 1 }
+  }
+}

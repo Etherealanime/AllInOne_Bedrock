@@ -1,0 +1,18 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "superboats:copper_jetpack" },
+    "tags": ["crafting_table"],
+    "pattern": [
+      "CNC",
+      "CEC",
+      "C C"
+    ],
+    "key": {
+      "C": { "item": "minecraft:copper_ingot" },
+      "N": { "item": "minecraft:nether_star" },
+      "E": { "item": "minecraft:elytra" }
+    },
+    "result": { "item": "superboats:copper_jetpack", "count": 1 }
+  }
+}

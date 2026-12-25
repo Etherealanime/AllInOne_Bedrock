@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.80",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "superboats:jeep",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "components": {
+      "minecraft:type_family": { "family": ["car", "vehicle", "inanimate"] },
+      "minecraft:collision_box": { "width": 1.9, "height": 1.5 },
+      "minecraft:health": { "value": 110, "max": 110 },
+      "minecraft:movement": { "value": 0.36 },
+      
+      "minecraft:step_height": { "value": 1.15 },
+      "minecraft:physics": { "has_gravity": true, "has_collision": true },
+      "minecraft:pushable": { "is_pushable": true, "is_pushable_by_piston": true },
+      "minecraft:input_ground_controlled": {},
+      "minecraft:can_power_jump": {},
+      "minecraft:rideable": {
+        "seat_count": 4,
+        "controlling_seat": 0,
+        "crouching_skip_interact": true,
+        "family_types": ["player", "mob", "villager", "animal"],
+        "interact_text": "action.interact.ride.horse",
+        "seats": [ { "position": [-0.4, 0.9, 0.2] }, { "position": [0.4, 0.9, 0.2] }, { "position": [-0.4, 0.9, -0.7] }, { "position": [0.4, 0.9, -0.7] } ]
+      }
+    }
+  }
+}

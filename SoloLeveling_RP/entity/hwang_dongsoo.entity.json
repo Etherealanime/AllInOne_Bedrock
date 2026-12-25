@@ -1,0 +1,13 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sl:hwang_dongsoo",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/hwang_dongsoo" },
+      "geometry": { "default": "geometry.sl.shadow_soldier_lowpoly" },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#8E949E", "overlay_color": "#52565E" }
+    }
+  }
+}

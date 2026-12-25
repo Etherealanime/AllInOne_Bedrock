@@ -1,0 +1,13 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sl:antares_ender_dragon",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/antares_ender_dragon" },
+      "geometry": { "default": "geometry.sl.antares_ender_dragon" },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#3A100A", "overlay_color": "#FF5018" }
+    }
+  }
+}

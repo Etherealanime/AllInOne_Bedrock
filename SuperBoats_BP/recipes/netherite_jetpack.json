@@ -1,0 +1,17 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "superboats:netherite_jetpack" },
+    "tags": ["crafting_table"],
+    "pattern": [
+      " N ",
+      "NJN",
+      " N "
+    ],
+    "key": {
+      "N": { "item": "minecraft:netherite_ingot" },
+      "J": { "item": "superboats:gold_jetpack" }
+    },
+    "result": { "item": "superboats:netherite_jetpack", "count": 1 }
+  }
+}

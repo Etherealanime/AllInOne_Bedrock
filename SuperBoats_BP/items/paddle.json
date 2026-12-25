@@ -1,0 +1,15 @@
+{
+  "format_version": "1.20.80",
+  "minecraft:item": {
+    "description": {
+      "identifier": "superboats:paddle",
+      "menu_category": { "category": "equipment" }
+    },
+    "components": {
+      "minecraft:icon": { "textures": { "default": "superboats_paddle" } },
+      "minecraft:display_name": { "value": "Boat Paddle" },
+      "minecraft:max_stack_size": 16,
+      "minecraft:hand_equipped": true
+    }
+  }
+}

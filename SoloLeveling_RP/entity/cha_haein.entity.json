@@ -1,0 +1,13 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sl:cha_haein",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/cha_haein" },
+      "geometry": { "default": "geometry.sl.shadow_soldier_lowpoly" },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#D4D6DC", "overlay_color": "#B8242C" }
+    }
+  }
+}

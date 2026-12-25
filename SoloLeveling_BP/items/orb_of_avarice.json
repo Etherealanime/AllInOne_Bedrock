@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "sl:orb_of_avarice",
+      "menu_category": {
+        "category": "equipment",
+        "group": "itemGroup.name.sword"
+      }
+    },
+    "components": {
+      "minecraft:display_name": { "value": "§dOrb of Avarice §7(Rank A)" },
+      "minecraft:icon": "sl_orb_of_avarice",
+      "minecraft:max_stack_size": 1,
+      "minecraft:damage": 6, "minecraft:hand_equipped": true,
+      "minecraft:tags": { "tags": ["minecraft:is_sword", "sl:weapon"] }
+    }
+  }
+}

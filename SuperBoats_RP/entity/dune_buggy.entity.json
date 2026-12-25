@@ -1,0 +1,13 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "superboats:dune_buggy",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/dune_buggy" },
+      "geometry": { "default": "geometry.superboats.dune_buggy" },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#D02C2A", "overlay_color": "#34363C" }
+    }
+  }
+}

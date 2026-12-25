@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.80",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "superboats:hovercraft",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "components": {
+      "minecraft:type_family": { "family": ["car", "vehicle", "inanimate"] },
+      "minecraft:collision_box": { "width": 2.1, "height": 1.1 },
+      "minecraft:health": { "value": 120, "max": 120 },
+      "minecraft:movement": { "value": 0.44 },
+      "minecraft:underwater_movement": { "value": 0.42 }, "minecraft:buoyant": { "apply_gravity": true, "base_buoyancy": 1.0, "big_wave_probability": 0.02, "big_wave_speed": 8.0, "drag_down_on_buoyancy_removed": 0.5, "liquid_blocks": ["minecraft:water", "minecraft:flowing_water"], "simulate_waves": true },
+      "minecraft:step_height": { "value": 1.15 },
+      "minecraft:physics": { "has_gravity": true, "has_collision": true },
+      "minecraft:pushable": { "is_pushable": true, "is_pushable_by_piston": true },
+      "minecraft:input_ground_controlled": {},
+      "minecraft:can_power_jump": {},
+      "minecraft:rideable": {
+        "seat_count": 2,
+        "controlling_seat": 0,
+        "crouching_skip_interact": true,
+        "family_types": ["player", "mob", "villager", "animal"],
+        "interact_text": "action.interact.ride.horse",
+        "seats": [ { "position": [0, 0.85, 0.2] }, { "position": [0, 0.85, -0.6] } ]
+      }
+    }
+  }
+}

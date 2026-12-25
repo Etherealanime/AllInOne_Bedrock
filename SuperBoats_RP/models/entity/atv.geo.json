@@ -1,0 +1,16 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [{
+    "description": { "identifier": "geometry.superboats.atv", "texture_width": 64, "texture_height": 64, "visible_bounds_width": 3, "visible_bounds_height": 2, "visible_bounds_offset": [0, 1, 0] },
+    "bones": [{ "name": "body", "pivot": [0, 0, 0], "cubes": [
+      { "origin": [-7, 5, -12], "size": [14, 5, 24], "uv": [0, 0] },
+      { "origin": [-4, 10, -4], "size": [8, 3, 12], "uv": [0, 40] },
+      { "origin": [-8, 12, -9], "size": [16, 2, 2], "uv": [0, 40] },
+      { "origin": [-11, 0, -10], "size": [4, 7, 7], "uv": [40, 40] },
+      { "origin": [7, 0, -10], "size": [4, 7, 7], "uv": [40, 40] },
+      { "origin": [-11, 0, 5], "size": [4, 7, 7], "uv": [40, 40] },
+      { "origin": [7, 0, 5], "size": [4, 7, 7], "uv": [40, 40] },
+      { "origin": [-3, 7, -12.8], "size": [6, 2, 1], "uv": [48, 0] }
+    ]}]
+  }]
+}

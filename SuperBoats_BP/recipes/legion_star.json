@@ -1,0 +1,18 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "superboats:legion_star" },
+    "tags": ["crafting_table"],
+    "unlock": [{ "item": "superboats:legion_netherite_spawn_egg" }],
+    "pattern": [
+      " N ",
+      "NLN",
+      " N "
+    ],
+    "key": {
+      "N": { "item": "minecraft:nether_star" },
+      "L": { "item": "superboats:legion_netherite_spawn_egg" }
+    },
+    "result": { "item": "superboats:legion_star_spawn_egg", "count": 1 }
+  }
+}

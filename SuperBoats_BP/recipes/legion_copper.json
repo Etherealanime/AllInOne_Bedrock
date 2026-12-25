@@ -1,0 +1,11 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "superboats:legion_copper" },
+    "tags": ["crafting_table"],
+    "unlock": [{ "item": "minecraft:copper_ingot" }],
+    "pattern": [ "CCC", "CRC", "C C" ],
+    "key": {"C":{"item":"minecraft:copper_ingot"},"R":{"item":"minecraft:redstone_block"}},
+    "result": { "item": "superboats:legion_copper_spawn_egg", "count": 1 }
+  }
+}

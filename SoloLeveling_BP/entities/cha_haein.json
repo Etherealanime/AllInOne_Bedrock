@@ -1,0 +1,24 @@
+{
+  "format_version": "1.21.50",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "sl:cha_haein",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "components": {
+      "minecraft:type_family": { "family": ["mob", "sl_npc"] },
+      "minecraft:collision_box": { "width": 0.65, "height": 1.9 },
+      "minecraft:health": { "value": 280, "max": 280 },
+      "minecraft:nameable": { "always_show": true },
+      "minecraft:movement": { "value": 0.28 },
+      "minecraft:physics": {},
+      "minecraft:navigation.walk": { "can_path_over_water": true, "avoid_water": true },
+      "minecraft:movement.basic": {},
+      "minecraft:jump.static": {},
+      "minecraft:behavior.look_at_player": { "priority": 2, "look_distance": 10 },
+      "minecraft:behavior.random_stroll": { "priority": 6, "speed_multiplier": 0.65 }
+    }
+  }
+}

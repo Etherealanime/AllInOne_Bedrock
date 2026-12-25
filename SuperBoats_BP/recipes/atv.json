@@ -1,0 +1,11 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "superboats:atv" },
+    "tags": ["crafting_table"],
+    "unlock": [{ "item": "minecraft:iron_ingot" }],
+    "pattern": [ " N ", "III", "C C" ],
+    "key": {"I":{"item":"minecraft:iron_ingot"},"N":{"item":"minecraft:nether_star"},"C":{"item":"minecraft:coal_block"}},
+    "result": { "item": "superboats:atv_spawn_egg", "count": 1 }
+  }
+}

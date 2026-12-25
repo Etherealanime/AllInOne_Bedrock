@@ -1,0 +1,13 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "superboats:monster_truck",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/monster_truck" },
+      "geometry": { "default": "geometry.superboats.monster_truck" },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#E46C1E", "overlay_color": "#2E2E34" }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sl:yoo_jinho",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/yoo_jinho" },
+      "geometry": { "default": "geometry.sl.shadow_soldier_lowpoly" },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#D8A828", "overlay_color": "#F5D860" }
+    }
+  }
+}

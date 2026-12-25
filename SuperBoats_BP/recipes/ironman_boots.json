@@ -1,0 +1,17 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "superboats:ironman_boots" },
+    "tags": ["crafting_table"],
+    "unlock": [{ "item": "minecraft:gold_ingot" }],
+    "pattern": [
+      "R R",
+      "G G"
+    ],
+    "key": {
+      "R": { "item": "minecraft:redstone_block" },
+      "G": { "item": "minecraft:gold_ingot" }
+    },
+    "result": { "item": "superboats:ironman_boots", "count": 1 }
+  }
+}

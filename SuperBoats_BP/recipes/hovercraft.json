@@ -1,0 +1,11 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "superboats:hovercraft" },
+    "tags": ["crafting_table"],
+    "unlock": [{ "item": "minecraft:iron_ingot" }],
+    "pattern": [ "YGY", "INI", "SSS" ],
+    "key": {"I":{"item":"minecraft:iron_ingot"},"Y":{"item":"minecraft:yellow_dye"},"G":{"item":"minecraft:glass"},"N":{"item":"minecraft:nether_star"},"S":{"item":"minecraft:copper_ingot"}},
+    "result": { "item": "superboats:hovercraft_spawn_egg", "count": 1 }
+  }
+}

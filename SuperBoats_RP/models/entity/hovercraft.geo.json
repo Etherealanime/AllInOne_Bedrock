@@ -1,0 +1,14 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [{
+    "description": { "identifier": "geometry.superboats.hovercraft", "texture_width": 64, "texture_height": 64, "visible_bounds_width": 4.5, "visible_bounds_height": 2.5, "visible_bounds_offset": [0, 1, 0] },
+    "bones": [{ "name": "body", "pivot": [0, 0, 0], "cubes": [
+      { "origin": [-10, 4, -20], "size": [20, 6, 40], "uv": [0, 0] },
+      { "origin": [-7, 10, -8], "size": [14, 5, 16], "uv": [0, 40] },
+      { "origin": [-18, 4, 2], "size": [8, 8, 14], "uv": [0, 0] },
+      { "origin": [10, 4, 2], "size": [8, 8, 14], "uv": [0, 0] },
+      { "origin": [-17, 5, 16], "size": [6, 6, 2], "uv": [48, 0] },
+      { "origin": [11, 5, 16], "size": [6, 6, 2], "uv": [48, 0] }
+    ]}]
+  }]
+}

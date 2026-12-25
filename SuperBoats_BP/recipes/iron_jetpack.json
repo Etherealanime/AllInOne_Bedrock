@@ -1,0 +1,17 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "superboats:iron_jetpack" },
+    "tags": ["crafting_table"],
+    "pattern": [
+      "III",
+      "IJI",
+      "III"
+    ],
+    "key": {
+      "I": { "item": "minecraft:iron_ingot" },
+      "J": { "item": "superboats:copper_jetpack" }
+    },
+    "result": { "item": "superboats:iron_jetpack", "count": 1 }
+  }
+}

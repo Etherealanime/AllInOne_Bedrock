@@ -1,0 +1,17 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Peak Horizon (RP)",
+    "description": "Cover art and visuals for Peak Horizon towering sky mountains.",
+    "uuid": "3a5bfbbe-d937-4ef0-bdb0-b69e970d1975",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 50]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "48e82ccc-c8ee-45b6-9773-7b1061caa2e4",
+      "version": [1, 0, 0]
+    }
+  ]
+}

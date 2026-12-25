@@ -1,0 +1,13 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "superboats:long_boat",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/custom_oak_boat" },
+      "geometry": { "default": "geometry.superboats.long_boat" },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#8B5A2B", "overlay_color": "#38B6FF" }
+    }
+  }
+}

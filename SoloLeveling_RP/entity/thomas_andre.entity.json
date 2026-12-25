@@ -1,0 +1,13 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sl:thomas_andre",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/thomas_andre" },
+      "geometry": { "default": "geometry.sl.statue_of_god" },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#6E5420", "overlay_color": "#FFD848" }
+    }
+  }
+}

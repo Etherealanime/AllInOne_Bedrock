@@ -1,0 +1,11 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "superboats:dirt_bike" },
+    "tags": ["crafting_table"],
+    "unlock": [{ "item": "minecraft:iron_ingot" }],
+    "pattern": [ "BNG", "III", "C C" ],
+    "key": {"I":{"item":"minecraft:iron_ingot"},"N":{"item":"minecraft:nether_star"},"B":{"item":"minecraft:blue_dye"},"G":{"item":"minecraft:glass"},"C":{"item":"minecraft:coal_block"}},
+    "result": { "item": "superboats:dirt_bike_spawn_egg", "count": 1 }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "superboats:atv",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/atv" },
+      "geometry": { "default": "geometry.superboats.atv" },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#EC7620", "overlay_color": "#242428" }
+    }
+  }
+}

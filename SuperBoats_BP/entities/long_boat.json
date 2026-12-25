@@ -1,0 +1,45 @@
+{
+  "format_version": "1.20.80",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "superboats:long_boat",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "components": {
+      "minecraft:type_family": { "family": ["boat", "inanimate", "superboat"] },
+      "minecraft:collision_box": { "width": 1.5, "height": 0.6 },
+      "minecraft:health": { "value": 60, "max": 60 },
+      "minecraft:buoyant": {
+        "apply_gravity": true,
+        "base_buoyancy": 1.0,
+        "big_wave_probability": 0.03,
+        "big_wave_speed": 10.0,
+        "drag_down_on_buoyancy_removed": 0.7,
+        "liquid_blocks": ["minecraft:water", "minecraft:flowing_water"],
+        "simulate_waves": true
+      },
+      "minecraft:movement": { "value": 0.35 },
+      "minecraft:underwater_movement": { "value": 0.35 },
+      "minecraft:physics": { "has_gravity": true, "has_collision": true },
+      "minecraft:pushable": { "is_pushable": true, "is_pushable_by_piston": true },
+      "minecraft:input_ground_controlled": {},
+      "minecraft:rideable": {
+        "seat_count": 4,
+        "controlling_seat": 0,
+        "crouching_skip_interact": true,
+        "family_types": ["player", "mob", "villager", "animal", "monster"],
+        "interact_text": "action.interact.ride.boat",
+        "pull_in_entities": true,
+        "seats": [
+          { "position": [0.0, 0.0, 0.6] },
+          { "position": [0.0, 0.0, -0.3] },
+          { "position": [0.0, 0.0, -1.2] },
+          { "position": [0.0, 0.0, -2.1] }
+        ]
+      },
+      "minecraft:loot": { "table": "loot_tables/entities/boat.json" }
+    }
+  }
+}

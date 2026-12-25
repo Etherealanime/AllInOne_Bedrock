@@ -1,0 +1,13 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "superboats:offroad_car",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/offroad_car" },
+      "geometry": { "default": "geometry.superboats.offroad_car" },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#486044", "overlay_color": "#E6802A" }
+    }
+  }
+}

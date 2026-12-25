@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.80",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "superboats:monster_truck",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "components": {
+      "minecraft:type_family": { "family": ["car", "vehicle", "inanimate"] },
+      "minecraft:collision_box": { "width": 2.4, "height": 2.1 },
+      "minecraft:health": { "value": 160, "max": 160 },
+      "minecraft:movement": { "value": 0.34 },
+      
+      "minecraft:step_height": { "value": 1.15 },
+      "minecraft:physics": { "has_gravity": true, "has_collision": true },
+      "minecraft:pushable": { "is_pushable": true, "is_pushable_by_piston": true },
+      "minecraft:input_ground_controlled": {},
+      "minecraft:can_power_jump": {},
+      "minecraft:rideable": {
+        "seat_count": 4,
+        "controlling_seat": 0,
+        "crouching_skip_interact": true,
+        "family_types": ["player", "mob", "villager", "animal"],
+        "interact_text": "action.interact.ride.horse",
+        "seats": [ { "position": [-0.5, 1.5, 0.2] }, { "position": [0.5, 1.5, 0.2] }, { "position": [-0.5, 1.5, -0.8] }, { "position": [0.5, 1.5, -0.8] } ]
+      }
+    }
+  }
+}

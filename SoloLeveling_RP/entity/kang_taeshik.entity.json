@@ -1,0 +1,13 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sl:kang_taeshik",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/kang_taeshik" },
+      "geometry": { "default": "geometry.sl.shadow_soldier_lowpoly" },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#2E1C28", "overlay_color": "#D83838" }
+    }
+  }
+}

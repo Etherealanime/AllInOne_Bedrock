@@ -1,0 +1,11 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "superboats:jeep" },
+    "tags": ["crafting_table"],
+    "unlock": [{ "item": "minecraft:iron_ingot" }],
+    "pattern": [ "IGI", "IRI", "C C" ],
+    "key": {"I":{"item":"minecraft:iron_ingot"},"G":{"item":"minecraft:glass"},"R":{"item":"minecraft:green_dye"},"C":{"item":"minecraft:coal_block"}},
+    "result": { "item": "superboats:jeep_spawn_egg", "count": 1 }
+  }
+}

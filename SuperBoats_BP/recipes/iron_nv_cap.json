@@ -1,0 +1,11 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "superboats:iron_nv_cap" },
+    "tags": ["crafting_table"],
+    "unlock": [{ "item": "superboats:copper_nv_cap" }],
+    "pattern": [ "III", "ICI", "III" ],
+    "key": {"I":{"item":"minecraft:iron_ingot"},"C":{"item":"superboats:copper_nv_cap"}},
+    "result": { "item": "superboats:iron_nv_cap", "count": 1 }
+  }
+}

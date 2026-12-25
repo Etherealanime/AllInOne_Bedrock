@@ -1,0 +1,7 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:texture_set": {
+    "color": "kasaka_fang",
+    "metalness_emissive_roughness": [80, 140, 70]
+  }
+}
